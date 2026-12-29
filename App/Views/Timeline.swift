@@ -47,7 +47,7 @@ struct Timeline: View {
             HStack {
                 Text(clock(time))
                 Spacer()
-                Text(clock(duration))
+                Text(clock(duration.rounded()))
             }
             .font(.caption)
             .monospacedDigit()

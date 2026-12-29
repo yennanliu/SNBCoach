@@ -131,6 +131,28 @@ final class RideUITests: RideUITestCase {
         XCTAssertEqual(try files(in: "Drafts"), [])
     }
 
+    func testTheTimesOnScreenAddUp() throws {
+        app.launch()
+        openSetup()
+        let end = app.descendants(matching: .any)["結束時間"].firstMatch
+        let label = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '共'")).firstMatch
+        for shift in [-37.0, -31, -23] {
+            let grip = end.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            grip.press(forDuration: 0.2, thenDragTo: grip.withOffset(CGVector(dx: shift, dy: 0)))
+            let numbers = label.label.components(separatedBy: CharacterSet.decimalDigits.inverted).compactMap(Int.init)
+            XCTAssertEqual(numbers[3] - numbers[1], numbers[4], label.label)
+        }
+    }
+
+    func testTheResultIsAsLongAsTheChosenRange() throws {
+        app.launch()
+        openSetup()
+        XCTAssertTrue(app.staticTexts["0:00 – 0:08，共 8 秒"].exists)
+        startAnalysis()
+        XCTAssertTrue(app.staticTexts["分析結果"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["0:08"].exists, "the timeline ends at another time")
+    }
+
     func testARangeCanBeReplayedAfterItEnds() throws {
         app.launch()
         analyseToResult()

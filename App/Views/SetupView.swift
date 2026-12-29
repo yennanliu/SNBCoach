@@ -120,7 +120,8 @@ private struct TrimBar: View {
                 }
             }
             .frame(height: height)
-            Text("\(clock(setup.range.lowerBound)) – \(clock(setup.range.upperBound))，共 \(Int((setup.range.upperBound - setup.range.lowerBound).rounded())) 秒")
+            let start = setup.range.lowerBound.rounded(), end = setup.range.upperBound.rounded()
+            Text("\(clock(start)) – \(clock(end))，共 \(Int(end - start)) 秒")
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(Color.quiet)
@@ -150,7 +151,7 @@ private struct TrimBar: View {
             .contentShape(Rectangle().inset(by: -14))
             .accessibilityElement()
             .accessibilityLabel(label)
-            .accessibilityValue(clock(value))
+            .accessibilityValue(clock(value.rounded()))
             .accessibilityAdjustableAction { direction in
                 move(value + (direction == .increment ? 1 : -1))
                 setup.findPeople()
