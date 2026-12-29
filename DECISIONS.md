@@ -53,3 +53,12 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | UI tests use recorded joints instead of Apple Vision. | Vision fails in the simulator with `com.apple.Vision Code=9 "Unable to setup request"`. The Mac tool runs the same code with real Vision. |
 | Debug builds read `RIDE_ROOT`, `RIDE_VIDEO`, `RIDE_POSES`, `RIDE_BYSTANDER` and `RIDE_DARK`. | UI tests need fixed input and must read the app's files. This code is not in release builds. |
 | UI tests run on one simulator at a time. | Three at once overloaded the Mac and made timing tests fail. |
+
+## CI and website
+
+| Decision | Why |
+| --- | --- |
+| CI runs on GitHub's `xcode-27` runner with Xcode 27.2. | The same version was used to build and check v1. |
+| CI skips changes that only touch documents or the site. | They cannot break the app, and a full run takes several minutes. |
+| The site is plain HTML in `site/`, with no build step, trackers or outside requests. | Two short pages do not need more. |
+| The site says that the app is not on the App Store and that accuracy is unmeasured. | Both are true, and visitors would otherwise assume the opposite. |

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNBCoach: see what to change on your next snowboard run</title>
+<meta name="description" content="An iPhone app. Pick a video of one snowboard run and see, on the picture, what to adjust and what to try next. The video is processed only on your phone.">
+<meta property="og:title" content="SNBCoach: see what to change on your next snowboard run">
+<meta property="og:description" content="An iPhone app. Pick a video of one snowboard run and see, on the picture, what to adjust and what to try next. The video is processed only on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yennanliu.github.io/SNBCoach/en/">
+<meta property="og:image" content="https://yennanliu.github.io/SNBCoach/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yennanliu.github.io/SNBCoach/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yennanliu.github.io/SNBCoach/">
+<link rel="alternate" hreflang="en" href="https://yennanliu.github.io/SNBCoach/en/">
+<link rel="icon" href="../img/icon.png">
+<link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../rider.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <svg class="slope" viewBox="0 0 1280 560" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#386b9b" d="M0 250 210 90 330 180 520 20 760 220 900 120 1280 290V560H0Z"/>
+    <path fill="#f3f6fa" d="M0 390 1280 190V560H0Z"/>
+  </svg>
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="../img/icon.png" alt="" width="34" height="34">SNBCoach</a>
+    <nav><a href="../" lang="zh-Hant">繁體中文</a><a href="https://github.com/yennanliu/SNBCoach">GitHub</a></nav>
+  </div>
+  <div class="wrap stage">
+    <div class="pitch">
+      <h1>Finish a run and know what to change on the next</h1>
+      <p>Pick a video of a snowboard run. SNBCoach draws a skeleton on the rider, marks what to adjust in red, and gives you one thing to try next time.</p>
+      <a class="button" href="https://github.com/yennanliu/SNBCoach#readme">View and install from GitHub</a>
+      <p class="status">In development. Not on the App Store yet. The app is in Traditional Chinese.</p>
+    </div>
+    <div class="try">
+      <svg class="rider" viewBox="330 330 540 890" role="img" aria-label="A rider with a skeleton drawn on top. Straight legs are red and turn yellow as the rider gets lower">
+        <path stroke="#f27333" stroke-width="28" stroke-linecap="round" d="M432 1224 848 1118"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="legs" stroke="#333b4d" stroke-width="86"/>
+          <path class="arms" stroke="#2384ad" stroke-width="60"/>
+          <path class="body" fill="#2384ad" stroke="#2384ad" stroke-width="80"/>
+        </g>
+        <g class="head"><ellipse cy="-6" rx="66" ry="68" fill="#333b4d"/><rect x="-10" y="-26" width="78" height="42" rx="19" fill="#ff9e33"/></g>
+        <g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path class="bones" stroke="#ffd11a"/>
+          <path class="leg-bones"/>
+        </g>
+      </svg>
+      <p class="caption" data-adjust="Get a little lower" data-good="Knees are bent"><span class="dot" aria-hidden="true">1</span><span>Get a little lower</span></p>
+      <label class="bend">Drag to bend the rider’s knees<input id="bend" type="range" min="0" max="100" value="0"><span><b>Tall</b><b>Low</b></span></label>
+    </div>
+  </div>
+</header>
+<main>
+  <section><div class="wrap">
+    <h2>One run, three steps</h2>
+    <ol class="steps">
+      <li><picture><source srcset="../img/setup-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/setup-light.png" width="560" height="1218" loading="lazy" alt="Setup screen: the rider in the video is outlined, with the chosen range below"></picture>
+        <h3>Pick a video</h3><p>The app outlines the most prominent person and picks a range. Tap someone else or drag the ends to change it.</p></li>
+      <li><picture><source srcset="../img/analysing-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/analysing-light.png" width="560" height="1218" loading="lazy" alt="Analysing screen: the skeleton is drawn on the rider, with progress below"></picture>
+        <h3>Let it look</h3><p>The skeleton appears as the app works. Leave the app and it starts again when you return.</p></li>
+      <li><picture><source srcset="../img/result-dark.png" media="(prefers-color-scheme: dark)"><img src="../img/result-light.png" width="560" height="1218" loading="lazy" alt="Result screen: the legs are marked red, with the reason and a drill below"></picture>
+        <h3>See what to change</h3><p>It opens on the moment that matters most. Tap a red part of the timeline to play it in slow motion.</p></li></ol>
+  </div></section>
+  <section><div class="wrap">
+    <h2>What it looks for</h2>
+    <p class="lead">You get at most three things to adjust, and it also tells you what went well.</p>
+    <ul class="moves">
+      <li><span class="dot" aria-hidden="true">!</span><h3>Legs too straight</h3><p>Without bent knees and hips, bumps go straight to your upper body.</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>Bent at the waist</h3><p>Folding forward over straight legs makes it easy to lose balance.</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>Knees that never move</h3><p>Still knees through a whole turn cannot absorb the terrain.</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>Uneven turns</h3><p>One side leans much more, or lasts much longer, than the other.</p></li>
+      <li><span class="dot good" aria-hidden="true">✓</span><h3>Clear bending and extending</h3><p>Low in the turn, taller at the edge change.</p></li>
+      <li><span class="dot good" aria-hidden="true">✓</span><h3>Even turns</h3><p>Both sides are close in lean and timing.</p></li></ul>
+  </div></section>
+  <section><div class="wrap pair">
+    <div><h2>Filming a run that is easy to read</h2><ul class="plain"><li>Keep the whole body in view, from head to feet.</li><li>Get close. The rider should fill at least half of the picture.</li><li>Film 5 seconds or more, with a few turns in a row if you can.</li><li>Fewer people nearby is better.</li></ul></div>
+    <div><h2>Your video stays on your phone</h2><ul class="plain"><li>Everything runs on the iPhone. There is no server and no account.</li><li>The app only gets the video you pick.</li><li>Saved clips have no sound and no location.</li><li>Deleting an analysis deletes its files. The original in Photos is not touched.</li></ul></div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Where it stands</h2>
+    <p class="lead">The first version works from start to finish on iOS 17 and later, for snowboarding only. Before a public release it still needs:</p>
+    <ul class="plain"><li>Testing on a real iPhone.</li><li>An accuracy check on 30 real clips. There is no accuracy figure yet.</li><li>An instructor’s review. The advice is a draft.</li></ul>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>Advice is generated automatically and does not replace a qualified instructor. The rider in the pictures is drawn.</p><p><a href="https://github.com/yennanliu/SNBCoach">Source code</a>, <a href="https://github.com/yennanliu/SNBCoach/issues">report a problem</a></p></div></footer>
+</body>
+</html>

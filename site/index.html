@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑行分析：用一段影片，看懂自己的單板動作</title>
+<meta name="description" content="iPhone App。選一段單板滑行影片，直接在畫面上看到哪個動作要調整、下一趟可以怎麼練。影片只在手機裡處理。">
+<meta property="og:title" content="滑行分析：用一段影片，看懂自己的單板動作">
+<meta property="og:description" content="iPhone App。選一段單板滑行影片，直接在畫面上看到哪個動作要調整、下一趟可以怎麼練。影片只在手機裡處理。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yennanliu.github.io/SNBCoach/">
+<meta property="og:image" content="https://yennanliu.github.io/SNBCoach/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yennanliu.github.io/SNBCoach/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yennanliu.github.io/SNBCoach/">
+<link rel="alternate" hreflang="en" href="https://yennanliu.github.io/SNBCoach/en/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="rider.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <svg class="slope" viewBox="0 0 1280 560" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#386b9b" d="M0 250 210 90 330 180 520 20 760 220 900 120 1280 290V560H0Z"/>
+    <path fill="#f3f6fa" d="M0 390 1280 190V560H0Z"/>
+  </svg>
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="34" height="34">滑行分析</a>
+    <nav><a href="en/" lang="en">English</a><a href="https://github.com/yennanliu/SNBCoach">GitHub</a></nav>
+  </div>
+  <div class="wrap stage">
+    <div class="pitch">
+      <h1>滑完一趟，<wbr>就知道<wbr>下一趟要改哪裡</h1>
+      <p>選一段單板滑行影片，滑行分析會在你身上畫出骨架，把要調整的部位標成紅色，再告訴你下一趟可以試什麼。</p>
+      <a class="button" href="https://github.com/yennanliu/SNBCoach/blob/main/README.zh-TW.md">在 GitHub 查看與安裝</a>
+      <p class="status">開發中，還沒上架 App Store。</p>
+    </div>
+    <div class="try">
+      <svg class="rider" viewBox="330 330 540 890" role="img" aria-label="滑行者身上畫出骨架，腿太直時標成紅色，蹲低後變回黃色">
+        <path stroke="#f27333" stroke-width="28" stroke-linecap="round" d="M432 1224 848 1118"/>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="legs" stroke="#333b4d" stroke-width="86"/>
+          <path class="arms" stroke="#2384ad" stroke-width="60"/>
+          <path class="body" fill="#2384ad" stroke="#2384ad" stroke-width="80"/>
+        </g>
+        <g class="head"><ellipse cy="-6" rx="66" ry="68" fill="#333b4d"/><rect x="-10" y="-26" width="78" height="42" rx="19" fill="#ff9e33"/></g>
+        <g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path class="bones" stroke="#ffd11a"/>
+          <path class="leg-bones"/>
+        </g>
+      </svg>
+      <p class="caption" data-adjust="再蹲低一點" data-good="膝蓋彎下去了"><span class="dot" aria-hidden="true">1</span><span>再蹲低一點</span></p>
+      <label class="bend">拉一下，讓滑行者蹲低<input id="bend" type="range" min="0" max="100" value="0"><span><b>站直</b><b>蹲低</b></span></label>
+    </div>
+  </div>
+</header>
+<main>
+  <section><div class="wrap">
+    <h2>三個步驟，看完一趟滑行</h2>
+    <ol class="steps">
+      <li><picture><source srcset="img/setup-dark.png" media="(prefers-color-scheme: dark)"><img src="img/setup-light.png" width="560" height="1218" loading="lazy" alt="設定畫面：影片中的滑行者被框起來，下方是選取範圍"></picture>
+        <h3>選影片</h3><p>App 會先框出最明顯的人，也選好範圍。不對的話，點一下別人或拉一下就能改。</p></li>
+      <li><picture><source srcset="img/analysing-dark.png" media="(prefers-color-scheme: dark)"><img src="img/analysing-light.png" width="560" height="1218" loading="lazy" alt="分析畫面：骨架畫在滑行者身上，下方有進度"></picture>
+        <h3>等它看完</h3><p>骨架會一邊分析一邊出現。中途離開 App，回來會自動重新開始。</p></li>
+      <li><picture><source srcset="img/result-dark.png" media="(prefers-color-scheme: dark)"><img src="img/result-light.png" width="560" height="1218" loading="lazy" alt="結果畫面：腿被標成紅色，下方說明原因和練習方法"></picture>
+        <h3>看哪裡要改</h3><p>畫面直接停在最重要的那一刻。點時間軸上的紅色區段，就會用慢動作播放。</p></li></ol>
+  </div></section>
+  <section><div class="wrap">
+    <h2>它會看這些動作</h2>
+    <p class="lead">一次最多列出三個要調整的地方，做得好的也會告訴你。</p>
+    <ul class="moves">
+      <li><span class="dot" aria-hidden="true">!</span><h3>腿太直</h3><p>膝蓋和髖部沒有彎，雪面的震動會直接傳到上半身。</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>只彎腰</h3><p>上半身往前折、腿卻是直的，容易失去平衡。</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>膝蓋沒有屈伸</h3><p>整個彎膝蓋都不動，很難吸收起伏。</p></li>
+      <li><span class="dot" aria-hidden="true">!</span><h3>左右不平均</h3><p>兩側轉彎的傾斜或時間差很多。</p></li>
+      <li><span class="dot good" aria-hidden="true">✓</span><h3>屈伸明顯</h3><p>進彎蹲低、換刃站高。</p></li>
+      <li><span class="dot good" aria-hidden="true">✓</span><h3>左右平均</h3><p>兩側的傾斜和時間都很接近。</p></li></ul>
+  </div></section>
+  <section><div class="wrap pair">
+    <div><h2>怎麼拍比較好分析</h2><ul class="plain"><li>全身入鏡，從頭到腳都不要被擋住。</li><li>靠近一點，讓人占畫面一半以上。</li><li>拍 5 秒以上，最好有幾個連續的轉彎。</li><li>旁邊的人越少越好。</li></ul></div>
+    <div><h2>影片留在你的手機</h2><ul class="plain"><li>分析全部在 iPhone 上進行，沒有伺服器，也不用註冊。</li><li>App 只拿得到你選的那支影片。</li><li>存下來的片段會去掉聲音和拍攝地點。</li><li>刪除分析，相關檔案就一起刪掉。「照片」裡的原始影片不受影響。</li></ul></div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>目前的進度</h2>
+    <p class="lead">第一版已經能完整操作，支援 iOS 17 以上，目前只分析單板。公開上架前，還有這些事要做：</p>
+    <ul class="plain"><li>在 iPhone 實機上測試。</li><li>用 30 段真實影片檢查準確度。現在還沒有準確度的數字。</li><li>請教練審閱建議內容。目前的文字是草稿。</li></ul>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>自動產生的建議，不能取代合格教練的現場指導。畫面中的滑行者是繪製的示意圖。</p><p><a href="https://github.com/yennanliu/SNBCoach">原始碼</a>、<a href="https://github.com/yennanliu/SNBCoach/issues">回報問題</a></p></div></footer>
+</body>
+</html>

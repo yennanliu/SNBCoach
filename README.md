@@ -1,5 +1,9 @@
 # SNBCoach
 
+[繁體中文](README.zh-TW.md) · [Website](https://yennanliu.github.io/SNBCoach/en/)
+
+[![CI](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml/badge.svg)](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml)
+
 An iPhone app that looks at a video of one snowboard run and shows what to change on the next one. Everything happens on the phone: there is no server, no account and no network use.
 
 The specification is in [issue #2](https://github.com/yennanliu/SNBCoach/issues/2) (English) and [issue #3](https://github.com/yennanliu/SNBCoach/issues/3) (繁體中文).
@@ -53,6 +57,7 @@ It writes `clip.mov`, `result.json` (joints and findings) and `annotated.mov`.
 | `Packages/RideAnalysis/Sources/RideVideo` | Reading video and running Apple Vision |
 | `Packages/RideAnalysis/Sources/ride-tool` | The Mac tool |
 | `UITests` | UI tests and the drawn videos they use |
+| `site` | The website, published to GitHub Pages on every push to `main` |
 | `docs`, `DECISIONS.md` | Choices made, the work log, the advice text for review and the [acceptance report](docs/verification.md) |
 
 After changing any text in the app, build it and run `scripts/update-strings.sh`.
