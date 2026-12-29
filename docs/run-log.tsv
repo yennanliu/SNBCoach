@@ -1,0 +1,7 @@
+ts	phase	decision	why	evidence	result
+2026-12-29T11:32:09Z	frame	Exit condition is the DONE WHEN list in the task	Needed a clear finish line before starting	issue #2 sections 4 to 12	open
+2026-12-29T11:32:09Z	analysis	Wrote the pure analysis package and a 3D synthetic rider	Known postures let us check the maths of each rule	Packages/RideAnalysis	34 tests pass
+2026-12-29T11:32:09Z	analysis	Stored limbs as a list instead of a set	A set is saved in a different order each run, which breaks identical output	RideAnalyzer.swift Moment.limbs	fixed
+2026-12-29T11:32:09Z	analysis	Broke the code on purpose in 24 ways	Every test passed first time, so the tests themselves needed checking	scripts/check-tests-catch-bugs.sh	24 of 24 caught
+2026-12-29T11:32:09Z	vision	Ran Apple Vision on an openly licensed Hakuba clip	Vision on snow was the biggest unknown	Wikimedia Commons: Snowboarding-hakubagoryu-april2018.webm, CC BY-SA 4.0, not committed	rider found in 48 of 48 sampled frames; one clip, not an accuracy result
+2026-12-29T11:32:09Z	process	Push each verified batch to main	New instruction during the run, replaces feature branch only	user message	final report still goes through a PR
