@@ -59,6 +59,7 @@ try_mutation() {
 		echo "NOT APPLIED  $file: $from"
 	elif ! swift build --package-path "$copy" --build-tests >"$copy/log" 2>&1; then
 		echo "NO BUILD     $file: $from"
+		grep -m 3 'error:' "$copy/log" | sed 's/^/             /'
 	elif swift test --package-path "$copy" --skip-build >"$copy/log" 2>&1; then
 		echo "MISSED       $file: $from -> $to"
 	else
