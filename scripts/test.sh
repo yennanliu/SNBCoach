@@ -25,7 +25,7 @@ fi
 echo "Running the package tests while the app builds"
 swift test --package-path Packages/RideAnalysis >build/package-tests.txt 2>&1 &
 package=$!
-xcode=(-project SNBCoach.xcodeproj -scheme SNBCoach -derivedDataPath build -destination "id=$device" -quiet)
+xcode=(-project SNBCoach.xcodeproj -scheme SNBCoach -derivedDataPath build -destination "id=$device" -destination-timeout 300 -quiet)
 built=0
 xcodebuild build-for-testing "${xcode[@]}" || built=$?
 wait "$package" || { cat build/package-tests.txt; exit 1; }

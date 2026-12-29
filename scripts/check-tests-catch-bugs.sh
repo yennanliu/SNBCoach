@@ -36,8 +36,9 @@ mutations=(
 
 # Each worker keeps one copy of the package, so later builds are incremental.
 prepare() {
-	mkdir -p "$1/Sources" "$1/Tests"
-	cp -R "$package/Sources/RideAnalysis" "$package/Sources/RideFixtures" "$1/Sources/"
+	mkdir -p "$1/Sources/RideFixtures" "$1/Tests"
+	cp -R "$package/Sources/RideAnalysis" "$1/Sources/"
+	cp "$package/Sources/RideFixtures/SyntheticRider.swift" "$1/Sources/RideFixtures/" # The other files need a Mac.
 	cp -R "$package/Tests/RideAnalysisTests" "$1/Tests/"
 	cat >"$1/Package.swift" <<-'SWIFT'
 		// swift-tools-version: 5.10
@@ -58,6 +59,7 @@ try_mutation() {
 		echo "NOT APPLIED  $file: $from"
 	elif ! swift build --package-path "$copy" --build-tests >"$copy/log" 2>&1; then
 		echo "NO BUILD     $file: $from"
+		grep -m 3 'error:' "$copy/log" | sed 's/^/             /'
 	elif swift test --package-path "$copy" --skip-build >"$copy/log" 2>&1; then
 		echo "MISSED       $file: $from -> $to"
 	else
