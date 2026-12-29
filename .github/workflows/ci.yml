@@ -15,9 +15,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer # Only used on the Mac runners.
-
 jobs:
   lint:
     name: Lint
@@ -32,6 +29,8 @@ jobs:
     name: Unit tests
     runs-on: macos-26
     timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
       - run: command -v xcodegen || brew install xcodegen
@@ -47,6 +46,8 @@ jobs:
     name: E2E tests
     runs-on: macos-26
     timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7
       - run: command -v xcodegen || brew install xcodegen

@@ -13,7 +13,7 @@ xcodegen generate --quiet
 
 device=$(xcrun simctl list devices available | sed -nE "s/^ *$name \(([0-9A-F-]{36})\).*/\1/p" | tail -1)
 [ -n "$device" ] || { echo "No simulator called $name. See: xcrun simctl list devices available" >&2; exit 1; }
-xcode=(-project SNBCoach.xcodeproj -scheme SNBCoach -derivedDataPath build -destination "id=$device" -quiet)
+xcode=(-project SNBCoach.xcodeproj -scheme SNBCoach -derivedDataPath build -destination "id=$device" -destination-timeout 300 -quiet)
 
 # Usage: run_tests <test target> <name of the result in build/>
 run_tests() {
