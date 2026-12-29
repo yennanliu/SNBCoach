@@ -60,6 +60,7 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | --- | --- |
 | CI runs on GitHub's standard `macos-26` runner with Xcode 26.6. | The `xcode-27` runner was never assigned to the test job, twice in a row. It also shows that the app builds with an older Xcode. |
 | Lint, unit tests, E2E tests and the deliberate-bug check are separate CI jobs. | They run at the same time, and the name of the job says what broke. |
+| Lint and the deliberate-bug check run on Linux. | They need no Mac, and GitHub cancels jobs that wait 15 minutes for one of its scarce Mac runners. |
 | Swift style is checked by `swift format`, with 4 spaces and lines of up to 140 characters. | It comes with Xcode, so there is nothing to install. The settings match how the code was already written. |
 | The app's unit tests use real files, a real database and small drawn videos. | Losing or leaking a ride's files is what can go wrong here, and stand-ins would hide it. |
 | CI skips changes that only touch documents or the site. | They cannot break the app, and a full run takes several minutes. |
