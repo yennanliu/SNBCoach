@@ -25,10 +25,11 @@ public struct VisionPoseEstimator: PoseEstimator {
             guard let points = try? person.recognizedPoints(.all) else { return nil }
             let joints = Self.names.compactMapValues { name in
                 points[name].flatMap { point in
-                    point.confidence > 0 ? JointPoint(
-                        position: Point(x: point.location.x * frame.size.width, y: (1 - point.location.y) * frame.size.height),
-                        confidence: Double(point.confidence)
-                    ) : nil
+                    point.confidence > 0
+                        ? JointPoint(
+                            position: Point(x: point.location.x * frame.size.width, y: (1 - point.location.y) * frame.size.height),
+                            confidence: Double(point.confidence)
+                        ) : nil
                 }
             }
             return DetectedPose(joints: joints)

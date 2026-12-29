@@ -7,6 +7,7 @@ let package = Package(
     products: [
         .library(name: "RideAnalysis", targets: ["RideAnalysis"]),
         .library(name: "RideVideo", targets: ["RideVideo"]),
+        .library(name: "RideFixtures", targets: ["RideFixtures"]),  // For the app's unit tests. The app does not link it.
         .executable(name: "ride-tool", targets: ["ride-tool"]),
     ],
     targets: [

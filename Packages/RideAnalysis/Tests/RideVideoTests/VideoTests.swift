@@ -102,11 +102,12 @@ final class VideoTests: XCTestCase {
 
     func testALongVideoStartsWhereTheRiderIsLargest() async throws {
         let video = try await makeVideo(seconds: 40)
-        let reader = RideReader(estimator: KnownPoses { time in
-            var ride = SyntheticRide.goodRide
-            ride.pixelsPerMetre = (20...35).contains(time) ? 250 : 80
-            return [ride.joints(at: time)]
-        })
+        let reader = RideReader(
+            estimator: KnownPoses { time in
+                var ride = SyntheticRide.goodRide
+                ride.pixelsPerMetre = (20...35).contains(time) ? 250 : 80
+                return [ride.joints(at: time)]
+            })
         let range = try await reader.suggestedRange(in: video)
         XCTAssertEqual(range.lowerBound, 20, accuracy: 1.1)
         XCTAssertEqual(range.upperBound - range.lowerBound, 15, accuracy: 0.001)

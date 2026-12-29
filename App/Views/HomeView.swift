@@ -34,10 +34,13 @@ struct HomeView: View {
             picked = nil
             flow = RideFlow(source: .picked(item), store: store)
         }
-        .fullScreenCover(item: $flow, onDismiss: {
-            if pickAgain { pick() }
-            pickAgain = false
-        }) { flow in
+        .fullScreenCover(
+            item: $flow,
+            onDismiss: {
+                if pickAgain { pick() }
+                pickAgain = false
+            }
+        ) { flow in
             RideFlowView(flow: flow) { again in
                 pickAgain = again
                 self.flow = nil
@@ -86,7 +89,8 @@ private struct RideRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
+        let layout =
+            typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10)) : AnyLayout(HStackLayout(spacing: 14))
         layout {
             thumbnail

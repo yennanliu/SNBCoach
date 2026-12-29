@@ -41,10 +41,13 @@ public struct VideoFile: Sendable {
     ) async throws {
         let asset = AVURLAsset(url: url)
         guard let track = try await asset.loadTracks(withMediaType: .video).first,
-              let reader = try? AVAssetReader(asset: asset) else { throw VideoError.unreadable }
-        let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,
-        ])
+            let reader = try? AVAssetReader(asset: asset)
+        else { throw VideoError.unreadable }
+        let output = AVAssetReaderTrackOutput(
+            track: track,
+            outputSettings: [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange
+            ])
         output.alwaysCopiesSampleData = false
         reader.timeRange = CMTimeRange(
             start: CMTime(seconds: range.lowerBound, preferredTimescale: 60_000),
@@ -82,7 +85,7 @@ public struct VideoFile: Sendable {
         let asset = AVURLAsset(url: url)
         let composition = AVMutableComposition()
         guard let source = try await asset.loadTracks(withMediaType: .video).first,
-              let target = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
+            let target = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
         else { throw VideoError.unreadable }
         let whole = try await source.load(.timeRange)
         let chosen = CMTimeRange(

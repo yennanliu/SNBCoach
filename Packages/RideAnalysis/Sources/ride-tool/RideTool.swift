@@ -6,14 +6,14 @@ import RideVideo
 @main
 struct RideTool {
     static let usage = """
-    Usage:
-      ride-tool analyze <video> --out <folder> [--start <s>] [--seconds <s>] [--rider <x>,<y>]
-      ride-tool synthetic --out <folder>
+        Usage:
+          ride-tool analyze <video> --out <folder> [--start <s>] [--seconds <s>] [--rider <x>,<y>]
+          ride-tool synthetic --out <folder>
 
-    analyze    Runs Apple Vision and the ride analysis. Writes clip.mov, result.json and annotated.mov.
-               --rider is a point on the rider in pixels, on the first frame with people in it.
-    synthetic  Writes videos of a drawn rider and its exact joints, for the UI tests.
-    """
+        analyze    Runs Apple Vision and the ride analysis. Writes clip.mov, result.json and annotated.mov.
+                   --rider is a point on the rider in pixels, on the first frame with people in it.
+        synthetic  Writes videos of a drawn rider and its exact joints, for the UI tests.
+        """
 
     static func main() async {
         do {

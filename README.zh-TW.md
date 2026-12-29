@@ -31,10 +31,15 @@ open -a DeviceHub   # Xcode 27 之前叫 "Simulator"
 ## 執行測試
 
 ```sh
-scripts/test.sh
+scripts/lint.sh        # 檢查程式、腳本和 CI 檔案的格式（brew install shellcheck actionlint）
+scripts/test.sh        # 執行下面全部測試
+scripts/test.sh unit   # 套件測試和 App 單元測試，約一分鐘
+scripts/test.sh e2e    # 用一台模擬器跑 UI 測試，約 6 分鐘
 ```
 
-這會先跑套件測試，再用一台模擬器跑 UI 測試，並把截圖存到 `build/screenshots`。UI 測試使用繪製的滑行者和已知的關節位置，不使用 Apple Vision。其中一項測試需要真實影片，沒有提供時會略過，請見 `UITests/RealVideoUITests.swift`。
+`scripts/lint.sh --fix` 會自動整理 Swift 程式的格式。每個 PR 都會在 CI 分別執行 lint、單元測試和 E2E 測試。
+
+UI 測試會把截圖存到 `build/screenshots`，並使用繪製的滑行者和已知的關節位置，不使用 Apple Vision。其中一項測試需要真實影片，沒有提供時會略過，請見 `UITests/RealVideoUITests.swift`。
 
 `scripts/check-tests-catch-bugs.sh` 會故意用 25 種方式改壞分析程式，確認每次都有測試失敗。
 
@@ -56,6 +61,7 @@ swift run --package-path Packages/RideAnalysis ride-tool analyze ride.mov --out 
 | `Packages/RideAnalysis/Sources/RideAnalysis` | 分析邏輯：平滑、轉彎切分、品質檢查、規則與排序，不含影片程式 |
 | `Packages/RideAnalysis/Sources/RideVideo` | 讀取影片並執行 Apple Vision |
 | `Packages/RideAnalysis/Sources/ride-tool` | Mac 工具 |
+| `AppTests` | App 的單元測試：儲存滑行、剪裁片段、選擇滑行者和建議內容 |
 | `UITests` | UI 測試和測試用的繪製影片 |
 | `site` | 介紹網站，每次推送到 `main` 時發布到 GitHub Pages |
 | `docs`、`DECISIONS.md` | 各項決定、工作紀錄、待審閱的建議內容，以及[驗收報告](docs/verification.md)（英文） |

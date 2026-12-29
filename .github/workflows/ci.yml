@@ -16,8 +16,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Build and test
+  lint:
+    name: Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: GOBIN=/usr/local/bin go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - run: scripts/lint.sh
+
+  unit:
+    name: Unit tests
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      - run: command -v xcodegen || brew install xcodegen
+      - run: scripts/test.sh unit
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: unit-tests.xcresult
+          path: build/unit-tests.xcresult
+          if-no-files-found: ignore
+
+  e2e:
+    name: E2E tests
     runs-on: macos-26
     timeout-minutes: 45
     env:
@@ -25,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: command -v xcodegen || brew install xcodegen
-      - run: scripts/test.sh
+      - run: scripts/test.sh e2e
       - uses: actions/upload-artifact@v7
         if: always()
         with:

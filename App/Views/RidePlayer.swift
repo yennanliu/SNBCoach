@@ -47,7 +47,8 @@ final class RidePlayer {
         var shown = CMTime.invalid
         // The first picture must be the one the screen opens on, not the start of the clip.
         if hasPicture || pendingSeeks == 0, output.hasNewPixelBuffer(forItemTime: player.currentTime()),
-           output.copyPixelBuffer(forItemTime: player.currentTime(), itemTimeForDisplay: &shown) != nil {
+            output.copyPixelBuffer(forItemTime: player.currentTime(), itemTimeForDisplay: &shown) != nil
+        {
             hasPicture = true
             if shown.isNumeric { time = shown.seconds }
         }
