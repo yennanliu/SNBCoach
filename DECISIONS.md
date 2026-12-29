@@ -59,6 +59,7 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | Decision | Why |
 | --- | --- |
 | CI runs on GitHub's standard `macos-26` runner with Xcode 26.6. | The `xcode-27` runner was never assigned to the test job, twice in a row. It also shows that the app builds with an older Xcode. |
+| The deliberate-bug check runs on Linux. | It needs no Mac, and GitHub cancels jobs that wait 15 minutes for one of its scarce Mac runners. |
 | CI skips changes that only touch documents or the site. | They cannot break the app, and a full run takes several minutes. |
 | The site is plain HTML in `site/`, with no build step, trackers or outside requests. | Two short pages do not need more. |
 | The site says that the app is not on the App Store and that accuracy is unmeasured. | Both are true, and visitors would otherwise assume the opposite. |
