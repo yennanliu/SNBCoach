@@ -1,7 +1,6 @@
 import RideAnalysis
 import SwiftUI
 
-/// The clip from start to end, with a coloured range for each moment. Overlapping ranges get their own row.
 struct Timeline: View {
     let moments: [Moment]
     let duration: TimeInterval

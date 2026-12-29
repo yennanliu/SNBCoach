@@ -1,7 +1,6 @@
 import AVFoundation
 import CoreImage
 
-/// Writes a video by drawing each frame.
 public final class FrameWriter {
     public let renderer = CIContext()
     private let writer: AVAssetWriter

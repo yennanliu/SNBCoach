@@ -19,7 +19,7 @@ xcodebuild build -project SNBCoach.xcodeproj -scheme SNBCoach \
   -destination "platform=iOS Simulator,name=iPhone 17" -derivedDataPath build
 xcrun simctl install "iPhone 17" build/Build/Products/Debug-iphonesimulator/SNBCoach.app
 xcrun simctl launch "iPhone 17" com.yennanliu.SNBCoach
-open -a Simulator
+open -a DeviceHub   # "Simulator" before Xcode 27
 ```
 
 **Apple Vision does not work in the simulator**, so there the app says it cannot analyse the video. To analyse a real video, run the app on an iPhone: open `SNBCoach.xcodeproj`, choose your team under Signing, and press Run. Or use the Mac tool below.
@@ -32,7 +32,7 @@ scripts/test.sh
 
 This runs the package tests, then the UI tests on one simulator, and saves screenshots in `build/screenshots`. The UI tests use a drawn rider and its exact joints instead of Apple Vision. One test shows a real video and is skipped unless you provide one; see `UITests/RealVideoUITests.swift`.
 
-`scripts/check-tests-catch-bugs.sh` breaks the analysis code in 24 ways and checks that a test fails each time.
+`scripts/check-tests-catch-bugs.sh` breaks the analysis code in 25 ways and checks that a test fails each time.
 
 ## Analyse a video on the Mac
 

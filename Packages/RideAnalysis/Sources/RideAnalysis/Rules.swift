@@ -24,7 +24,6 @@ public enum Rule: String, Codable, CaseIterable, Sendable {
         }
     }
 
-    /// A strength is never shown together with a finding that says the opposite.
     var contradictedBy: Set<Rule> {
         switch self {
         case .goodLegFlex: [.staticLegs, .legsTooStraight]
@@ -41,7 +40,6 @@ public enum Rule: String, Codable, CaseIterable, Sendable {
     }
 }
 
-/// One stretch of the ride where a rule matched.
 struct Occurrence {
     let start, peak, end: TimeInterval
     /// 0 is just past the threshold and 1 is as strong as it gets.
@@ -77,10 +75,10 @@ struct RideMeasurements {
         let ratios = samples.filter(\.isSquareOn).compactMap(\.legToTorso)
         guard let tallest = ratios.percentile(0.95) else { return [] }
         let usual = Tuning.straightLegToTorso
-        return stretches(lasting: Tuning.straightLegSeconds, confidenceFactor: 0.7) { sample in
+        return stretches(lasting: Tuning.straightLegSeconds, confidenceFactor: Tuning.squareOnConfidence) { sample in
             guard sample.isSquareOn, let ratio = sample.legToTorso, usual.contains(ratio),
                   ratio >= tallest * Tuning.nearTallest else { return nil }
-            return (ratio - usual.lowerBound) / (1.7 - usual.lowerBound)
+            return (ratio - usual.lowerBound) / (Tuning.fullyStraightLegToTorso - usual.lowerBound)
         }
     }
 
@@ -127,7 +125,6 @@ struct RideMeasurements {
         let weakest: Turn
     }
 
-    /// Compares left and right turns. Needs two of each, and compares duration only on turns seen in full.
     private func compareSides() -> Sides? {
         let left = turns.filter { $0.direction == .left }
         let right = turns.filter { $0.direction == .right }

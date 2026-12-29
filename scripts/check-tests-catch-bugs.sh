@@ -28,8 +28,9 @@ mutations=(
 	"Tuning.swift|minVisibleFraction = 0.7|minVisibleFraction = 0.0"
 	"Tuning.swift|minFollowedFraction = 0.8|minFollowedFraction = 0.0"
 	"Tuning.swift|usableSecondsSlack: TimeInterval = 0.1|usableSecondsSlack: TimeInterval = 9"
-	"RiderTracker.swift|rival.cost - best.cost < 0.2|false"
-	"RiderTracker.swift|best.cost <= min(0.4 + elapsed, 1)|best.cost <= 100"
+	"RiderTracker.swift|rival.cost - best.cost < Tuning.rivalMargin|false"
+	"RiderTracker.swift|best.cost <= limit|best.cost <= 100"
+	"Tuning.swift|maxSearchGap: TimeInterval = 1|maxSearchGap: TimeInterval = 100"
 	"RideAnalyzer.swift|.prefix(3)|.prefix(9)"
 )
 

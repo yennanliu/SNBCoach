@@ -13,6 +13,7 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | Each rule appears once, at its strongest moment. Repeats raise its rank. | Three markers for the same advice would hide the other advice. |
 | Straight legs from the front stay enabled, with lower confidence. | On one real clip, the leg-to-torso ratio of visibly straight legs was 1.29 to 1.57, so the 1.5 cutoff misses many cases. It gave no false finding. The 30-clip study decides whether to keep it. |
 | `staticLegs` only looks at turns that are complete in the clip. | On a real clip, the last 0.8 seconds of a cut-off turn gave a false finding. |
+| After 1 second without the rider, only someone very close to where they were counts as the rider. | A bystander who passes the same spot later must not be followed. |
 | Joints are smoothed with neighbours on both sides instead of a live filter. | The clip is already recorded, so there is no reason to accept delay in the skeleton. |
 | When two people are equally likely to be the rider, the app leaves a gap. | A gap is better than advice about a stranger. |
 | Ski rules are not written. `Sport.ski` exists and enables no rules. | Snowboard comes first. |
@@ -33,6 +34,7 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | The sport choice is hidden and every ride is saved as snowboard. | Settled in the task. |
 | The Home sample is a drawing labelled 示意圖. | We have no footage of our own that we may publish. Replace `SampleView` when we do. |
 | The trim bar cannot select less than 5 or more than 20 seconds. | The issue asks for the message 請選取 5–20 秒. A range that is always valid needs no message. |
+| Once someone picks a rider, trimming never switches to another person. If the app cannot find that person at the new start, it asks again. | Advice about a stranger is worse than one more tap. |
 | A video that Vision cannot process gets its own message on Setup. | It first looked the same as an empty slope, which would send people looking for a better range. |
 | Each finding shows one drill, chosen by its time in the clip. | The result stays the same every time a ride is opened. |
 | Saved clips are included in the phone's normal iCloud backup. | This is the iOS default and people expect their rides back on a new phone. It is a backup by iOS, not a network call by the app. |

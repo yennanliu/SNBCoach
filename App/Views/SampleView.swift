@@ -2,7 +2,6 @@ import RideAnalysis
 import SwiftUI
 
 /// A drawn stand-in for the sample result. Replace it with our own footage and a real result.
-/// The rider starts with straight legs, marked red, then sinks lower and the mark disappears.
 struct SampleView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let size = CGSize(width: 1280, height: 1360)

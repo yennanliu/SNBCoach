@@ -2,7 +2,6 @@ import AVFoundation
 import RideAnalysis
 
 public extension SyntheticRide {
-    /// Draws the rider at 30 frames per second.
     func write(to url: URL, metadata: [AVMetadataItem] = [], silentAudio: Bool = false) async throws {
         let size = CGSize(width: width, height: height)
         let writer = try FrameWriter(url: url, size: size, metadata: metadata, silentAudio: silentAudio)

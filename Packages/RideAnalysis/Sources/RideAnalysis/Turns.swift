@@ -11,7 +11,6 @@ struct Turn: Equatable {
     var duration: TimeInterval { end - start }
 }
 
-/// Splits a ride wherever the lean changes sides.
 func splitTurns(_ measures: [Measures]) -> [Turn] {
     let leans = measures.compactMap { measure in measure.lean.map { (time: measure.time, lean: $0) } }
     var runs: [[(time: TimeInterval, lean: Double)]] = []

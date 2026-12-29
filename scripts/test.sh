@@ -32,7 +32,7 @@ wait "$package" || { cat build/package-tests.txt; exit 1; }
 grep 'Executed' build/package-tests.txt | sort -u
 [ "$built" = 0 ] || exit "$built"
 
-mkdir -p build/strings # The file name must stay the same.
+mkdir -p build/strings # The tool finds texts by the name of the catalog.
 cp App/Localizable.xcstrings build/strings/
 scripts/update-strings.sh build/strings/Localizable.xcstrings
 cmp App/Localizable.xcstrings build/strings/Localizable.xcstrings ||

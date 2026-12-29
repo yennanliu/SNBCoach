@@ -1,7 +1,6 @@
 import AVFoundation
 import RideAnalysis
 
-/// Runs the pose model over a video and passes the result to the analysis.
 public struct RideReader: Sendable {
     public let estimator: any PoseEstimator
 
@@ -9,7 +8,6 @@ public struct RideReader: Sendable {
         self.estimator = estimator
     }
 
-    /// Follows the marked rider through the whole video and analyses the ride.
     /// `progress` receives each frame with the joints found so far, and the share that is done.
     public func analyze(
         _ video: VideoFile, rider: RiderMark, sport: Sport,
@@ -44,7 +42,6 @@ public struct RideReader: Sendable {
         return (clip, RiderMark(box: box, time: rider.time - range.lowerBound))
     }
 
-    /// Looks for people from the start of the range, and moves forward until someone is found.
     public func firstPeople(
         in video: VideoFile, range: ClosedRange<TimeInterval>
     ) async throws -> (time: TimeInterval, people: [DetectedPose])? {
@@ -68,8 +65,15 @@ public struct RideReader: Sendable {
         guard video.duration > Tuning.clipSeconds.upperBound else { return 0...video.duration }
         let length = 15.0
         var sizes: [(time: TimeInterval, size: Double)] = []
-        try await video.readFrames(in: 0...video.duration, framesPerSecond: min(1, 90 / video.duration)) { frame in
-            sizes.append((frame.time, try estimator.people(in: frame).map(\.box.length).max() ?? 0))
+        // Opens the video at each time, because reading it from start to end decodes every frame.
+        for time in stride(from: 0, to: video.duration, by: max(1, video.duration / 90)) {
+            struct Done: Error {}
+            do {
+                try await video.readFrames(in: time...min(time + 1, video.duration), framesPerSecond: 1) { frame in
+                    sizes.append((frame.time, try estimator.people(in: frame).map(\.box.length).max() ?? 0))
+                    throw Done()
+                }
+            } catch is Done {}
         }
         let starts = sizes.map(\.time).filter { $0 + length <= video.duration } + [video.duration - length]
         let best = starts.max { first, second in

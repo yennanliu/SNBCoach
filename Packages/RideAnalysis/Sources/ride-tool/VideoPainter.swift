@@ -4,7 +4,6 @@ import RideAnalysis
 import RideFixtures
 import RideVideo
 
-/// Writes videos with drawings on top.
 enum VideoPainter {
     static func annotate(_ clip: VideoFile, with result: RideResult, to url: URL) async throws {
         let writer = try FrameWriter(url: url, size: clip.size)

@@ -17,7 +17,6 @@ extension Moment {
     var color: Color { rule.isStrength ? .good : .adjust }
 }
 
-/// The one main action on a screen.
 struct MainButton: View {
     let title: LocalizedStringKey
     let action: () -> Void
@@ -34,7 +33,6 @@ struct MainButton: View {
     }
 }
 
-/// The number that links a mark on the video, its caption, its card and its place on the timeline.
 struct MomentBadge: View {
     let moment: Moment
     @ScaledMetric(relativeTo: .subheadline) private var size = 24.0

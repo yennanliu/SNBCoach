@@ -20,9 +20,12 @@ public struct RiderTracker {
         let ranked = people
             .map { (person: $0, cost: cost(of: $0.box, expected: expected)) }
             .sorted { $0.cost < $1.cost }
-        guard let best = ranked.first, best.cost <= min(0.4 + elapsed, 1) else { return nil }
+        // Allows more movement after a short gap. After a long one, someone nearby may be a different person.
+        let limit = elapsed > Tuning.maxSearchGap
+            ? Tuning.followDistance : min(Tuning.followDistance + elapsed, Tuning.maxFollowDistance)
+        guard let best = ranked.first, best.cost <= limit else { return nil }
         let rival = ranked.dropFirst().first { $0.person.box.overlap(with: best.person.box) < 0.5 }
-        if let rival, rival.cost - best.cost < 0.2 { return nil }
+        if let rival, rival.cost - best.cost < Tuning.rivalMargin { return nil }
 
         if elapsed > 0 {
             let latest = Point(
@@ -40,7 +43,6 @@ public struct RiderTracker {
         candidate.center.distance(to: expected) / box.length + abs(log(candidate.length / box.length)) / 2
     }
 
-    /// Follows the rider in both directions from the frame where they were marked.
     public static func track(
         _ frames: [(time: TimeInterval, people: [DetectedPose])], rider: Box, at markedTime: TimeInterval
     ) -> [PoseFrame] {

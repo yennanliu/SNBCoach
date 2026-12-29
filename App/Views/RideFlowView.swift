@@ -1,10 +1,8 @@
 import RideAnalysis
 import SwiftUI
 
-/// Shows the current step of one analysis.
 struct RideFlowView: View {
     let flow: RideFlow
-    /// Passes true to pick another video straight away.
     let close: (_ pickAgain: Bool) -> Void
     @Environment(\.scenePhase) private var scenePhase
 

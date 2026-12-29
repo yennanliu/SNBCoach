@@ -35,7 +35,6 @@ extension PoseTrack {
         return filled
     }
 
-    /// Averages with neighbours on both sides, weighted by time distance. Stops at gaps.
     private func smoothed(_ points: [JointPoint?], at index: Int) -> JointPoint {
         let reach = Tuning.smoothing * 3
         var x = 0.0, y = 0.0, total = 0.0

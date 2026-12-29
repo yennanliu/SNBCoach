@@ -1,7 +1,8 @@
 import AVFoundation
+import CoreImage
 import RideAnalysis
 import RideFixtures
-import RideVideo
+@testable import RideVideo
 import XCTest
 
 /// Returns the exact joints of a drawn rider, so these tests check the video code and not Apple Vision.
@@ -133,5 +134,15 @@ final class VideoTests: XCTestCase {
     func testVisionRunsOnThisMachine() async throws {
         let video = try await makeVideo(seconds: 5)
         _ = try await RideReader().firstPeople(in: video, range: 0...1)
+    }
+
+    func testReadsEveryRotationAndMirroring() {
+        for value in 1...8 {
+            let orientation = CGImagePropertyOrientation(rawValue: UInt32(value))!
+            let upward = CIImage(color: .white).cropped(to: CGRect(x: 0, y: 0, width: 4, height: 2)).orientationTransform(for: orientation)
+            // Core Image counts y from the bottom, and video tracks count it from the top.
+            let track = CGAffineTransform(a: upward.a, b: -upward.b, c: -upward.c, d: upward.d, tx: 0, ty: 0)
+            XCTAssertEqual(CGImagePropertyOrientation(track), orientation)
+        }
     }
 }

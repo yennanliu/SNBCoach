@@ -1,6 +1,5 @@
 import Foundation
 
-/// One marked stretch of the ride: something to adjust, or something that went well.
 public struct Moment: Codable, Hashable, Sendable {
     public let number: Int
     public let rule: Rule

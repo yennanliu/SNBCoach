@@ -28,7 +28,6 @@ enum AppSetup {
         return nil
     }
 
-    /// Skips the photo picker.
     static var fixedVideo: URL? {
         #if DEBUG
         return ProcessInfo.processInfo.environment["RIDE_VIDEO"].map { URL(filePath: $0) }
@@ -49,7 +48,14 @@ private struct RecordedPoseEstimator: PoseEstimator {
 
     func people(in frame: VideoFrame) -> [DetectedPose] {
         Thread.sleep(forTimeInterval: 0.01)
-        return [DetectedPose(joints: track.joints(at: frame.time))].compactMap { $0 }
+        let joints = track.joints(at: frame.time)
+        var people = [joints]
+        if ProcessInfo.processInfo.environment["RIDE_BYSTANDER"] != nil {
+            people.append(joints.mapValues { joint in
+                JointPoint(position: Point(x: joint.position.x * 0.8 - 250, y: joint.position.y * 0.8 + 100), confidence: joint.confidence)
+            })
+        }
+        return people.compactMap { DetectedPose(joints: $0) }
     }
 }
 #endif

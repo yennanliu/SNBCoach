@@ -8,7 +8,6 @@ final class RidePlayer {
     let player: AVPlayer
     private(set) var time: TimeInterval = 0
     private(set) var isPlaying = false
-    /// False until the first picture has been decoded.
     private(set) var hasPicture = false
     var isSlow = false {
         didSet { if isPlaying { player.rate = speed } }
@@ -16,6 +15,7 @@ final class RidePlayer {
     private var duration: TimeInterval = .infinity
     private var stopTime: TimeInterval?
     private var link: CADisplayLink?
+    private var pendingSeeks = 0
     /// Tells which picture is on screen. The player's own clock moves on while a picture stands still.
     private let output = AVPlayerItemVideoOutput(pixelBufferAttributes: nil)
 
@@ -32,6 +32,7 @@ final class RidePlayer {
         self.duration = duration
         let link = CADisplayLink(target: Ticker { [weak self] in self?.tick() }, selector: #selector(Ticker.tick))
         link.add(to: .main, forMode: .common)
+        self.link?.invalidate()
         self.link = link
     }
 
@@ -49,7 +50,8 @@ final class RidePlayer {
             hasPicture = true
             if shown.isNumeric { time = shown.seconds }
         }
-        guard isPlaying else { return }
+        // Until a seek is done, the player still reports the old time.
+        guard isPlaying, pendingSeeks == 0 else { return }
         if let stopTime, now >= stopTime {
             pause()
         } else if player.timeControlStatus == .paused {
@@ -74,7 +76,6 @@ final class RidePlayer {
         seek(to: time)
     }
 
-    /// Plays one part in slow motion.
     func replay(_ range: ClosedRange<TimeInterval>) {
         isSlow = true
         seek(to: range.lowerBound)
@@ -82,7 +83,11 @@ final class RidePlayer {
     }
 
     private func seek(to time: TimeInterval) {
-        player.seek(to: CMTime(seconds: time, preferredTimescale: 60_000), toleranceBefore: .zero, toleranceAfter: .zero)
+        pendingSeeks += 1
+        let target = CMTime(seconds: time, preferredTimescale: 60_000)
+        player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
+            Task { @MainActor in self?.pendingSeeks -= 1 }
+        }
     }
 }
 

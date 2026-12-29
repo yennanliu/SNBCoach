@@ -1,4 +1,3 @@
-/// The lines to draw between joints, and the limb each line belongs to.
 public enum Skeleton {
     public static let bones: [(from: Joint, to: Joint, limb: Limb)] = [
         (.nose, .neck, .head),

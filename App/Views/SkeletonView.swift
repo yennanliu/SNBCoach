@@ -43,7 +43,6 @@ struct SkeletonView: View {
 }
 
 extension Joints {
-    /// A point just beside the marked limbs, for the number badge.
     func badgePosition(for limbs: [Limb]) -> CGPoint? {
         let points = Skeleton.bones
             .filter { limbs.contains($0.limb) && $0.limb != .torso }
@@ -56,7 +55,6 @@ extension Joints {
     }
 }
 
-/// The action, its number and its time, shown over the video.
 struct MomentCaption: View {
     let moment: Moment
 

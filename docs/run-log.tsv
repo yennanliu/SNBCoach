@@ -19,3 +19,9 @@ ts	phase	decision	why	evidence	result
 2026-12-29T12:30:20Z	app	Skeleton was 56 ms from the picture once, limit 50 ms	It followed the player's clock, not the picture on screen	SyncUITests, before and after	now 0 or one video frame, 40 ms at most in 96 samples
 2026-12-29T12:30:20Z	app	The first sync clip had errors of its own	Smoothing rounded the corners where the bar turned back	same delay at the same sample in every run	clip now moves one way
 2026-12-29T12:30:20Z	app	Checked the real photo picker	The other UI tests skip it	PickerUITests	home, video, start
+2026-12-29T12:51:49Z	verify	README's last command failed in a fresh clone	The simulator app is called DeviceHub in Xcode 27	README.md	fixed
+2026-12-29T12:51:49Z	review	Fixed all 12 findings of an independent code review	Traced each one in the code first	RideFlow, RideSetup, RideStore, RidePlayer, RiderTracker, VideoFile, RideReader	tests added for rider choice, replay, delete while playing, mirroring and long gaps
+2026-12-29T12:51:49Z	review	Delete did not open while a clip was playing	The new test found it. The whole screen redrew on every frame	ResultView.swift Playback	only the video part redraws
+2026-12-29T12:51:49Z	review	Long videos are sampled by opening them at each time	Reading from start to end decoded every frame	3 minute 4K60 video, whole ride-tool run	60 s before, 18 s after
+2026-12-29T12:51:49Z	verify	Range ends are sensitive to small differences	A rotated copy of the real clip ends the same finding at 7.2 s instead of 5.2 s	ride-tool on h12.mp4 and rot.mov	reported, not tuned on one clip
+2026-12-29T12:51:49Z	app	Leaving during the analysis starts it again on return	iOS stops video work in the background	testLeavingDuringTheAnalysisStartsItAgainOnReturn	passes

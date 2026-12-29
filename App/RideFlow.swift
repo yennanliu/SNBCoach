@@ -11,7 +11,6 @@ enum Problem: Hashable {
     case failed
 }
 
-/// One analysis, from picking a video to its result.
 @MainActor @Observable
 final class RideFlow: Identifiable {
     enum Step {
@@ -40,6 +39,7 @@ final class RideFlow: Identifiable {
     private var draft: RideStore.Files?
     private var setup: RideSetup?
     private var work: Task<Void, Never>?
+    private var download: Progress?
     private var isInterrupted = false
 
     init(source: Source, store: RideStore) {
@@ -70,8 +70,11 @@ final class RideFlow: Identifiable {
         let video: PickedVideo? = try await withCheckedThrowingContinuation { continuation in
             let progress = item.loadTransferable(type: PickedVideo.self) { continuation.resume(with: $0) }
             step = .loading(progress)
+            download = progress
         }
+        download = nil
         guard let video else { throw VideoError.unreadable }
+        defer { try? FileManager.default.removeItem(at: video.url) }
         try Task.checkCancellation()
         let url = folder.appending(path: "original").appendingPathExtension(video.url.pathExtension)
         try FileManager.default.moveItem(at: video.url, to: url)
@@ -81,11 +84,14 @@ final class RideFlow: Identifiable {
     func start() {
         guard let setup, let rider = setup.mark, setup.blocker == nil, let draft else { return }
         step = .analysing(nil)
-        isInterrupted = false
         let reader = reader, video = setup.video, range = setup.range, sport = setup.sport
         let previews = PreviewMaker()
+        let previous = work
+        previous?.cancel()
         work = Task {
+            await previous?.value
             do {
+                try Task.checkCancellation()
                 let result = try await Task.detachedWithCancellation {
                     let ready = try await reader.prepare(video, range: range, rider: rider, output: draft.clip)
                     return try await reader.analyze(ready.clip, rider: ready.rider, sport: sport) { frame, joints, share in
@@ -96,39 +102,39 @@ final class RideFlow: Identifiable {
                         }
                     }
                 }
-                try Task.checkCancellation()
-                removeOriginal(from: draft)
                 step = .result(try await store.save(result, sport: sport, draft: draft))
                 self.draft = nil
-            } catch is CancellationError {
-            } catch let refusal as Refusal {
-                step = .problem(.refused(refusal))
             } catch {
-                if !isInterrupted { step = .problem(.failed) }
+                guard !Task.isCancelled else { return }
+                step = .problem((error as? Refusal).map(Problem.refused) ?? .failed)
             }
-        }
-    }
-
-    private func removeOriginal(from draft: RideStore.Files) {
-        let files = (try? FileManager.default.contentsOfDirectory(at: draft.folder, includingPropertiesForKeys: nil)) ?? []
-        for file in files where file.lastPathComponent.hasPrefix("original") {
-            try? FileManager.default.removeItem(at: file)
         }
     }
 
     /// iOS stops video work in the background, so stop cleanly and start again on return.
     func appMoved(to phase: ScenePhase) {
-        guard case .analysing = step else { return }
         if phase == .background {
+            switch step {
+            case .analysing: break
+            case .setup(let setup) where setup.isLooking: setup.stopLooking()
+            default: return
+            }
             isInterrupted = true
             work?.cancel()
         } else if phase == .active, isInterrupted {
-            start()
+            isInterrupted = false
+            switch step {
+            case .analysing: start()
+            case .setup(let setup): work = Task { await setup.prepare() }
+            default: break
+            }
         }
     }
 
     func close() {
         work?.cancel()
+        download?.cancel()
+        setup?.stopLooking()
         if let draft { store.discard(draft) }
         draft = nil
     }
@@ -163,7 +169,7 @@ private final class PreviewMaker: @unchecked Sendable {
     }
 }
 
-private extension Task where Failure == Error {
+extension Task where Failure == Error {
     /// Leaves the main actor, and still stops when the caller is cancelled.
     static func detachedWithCancellation(_ work: @escaping @Sendable () async throws -> Success) async throws -> Success {
         let task = Task.detached(operation: work)

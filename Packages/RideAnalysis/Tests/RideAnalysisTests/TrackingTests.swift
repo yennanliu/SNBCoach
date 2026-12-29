@@ -32,6 +32,12 @@ final class TrackingTests: XCTestCase {
         XCTAssertTrue(followed[40...].allSatisfy { $0 == nil })
     }
 
+    func testDoesNotAcceptSomeoneNearbyAfterALongGap() {
+        let input = frames { $0 < 1 ? [self.person(x: 300)] : $0 < 3 ? [] : [self.person(x: 500)] }
+        let followed = centers(RiderTracker.track(input, rider: person(x: 300).box, at: 0))
+        XCTAssertTrue(followed[60...].allSatisfy { $0 == nil })
+    }
+
     func testLeavesAGapWhileTwoRidersCannotBeToldApart() {
         let input = frames { time in
             (2..<2.5).contains(time) ? [self.person(x: 290), self.person(x: 330)] : [self.person(x: 310)]

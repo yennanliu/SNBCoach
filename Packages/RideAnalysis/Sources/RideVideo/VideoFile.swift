@@ -5,7 +5,6 @@ public enum VideoError: Error {
     case unreadable
 }
 
-/// The person to follow, and the moment they were marked.
 public struct RiderMark: Hashable, Sendable {
     public var box: Box
     public var time: TimeInterval
@@ -69,7 +68,6 @@ public struct VideoFile: Sendable {
         guard reader.status != .failed else { throw reader.error ?? VideoError.unreadable }
     }
 
-    /// Reads the single frame shown at `time`.
     public func image(at time: TimeInterval, maxPixels: CGFloat = 1280) async throws -> CGImage {
         let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
         generator.appliesPreferredTrackTransform = true
@@ -118,6 +116,10 @@ extension CGImagePropertyOrientation {
         case (0, 1, -1, 0): self = .right
         case (0, -1, 1, 0): self = .left
         case (-1, 0, 0, -1): self = .down
+        case (-1, 0, 0, 1): self = .upMirrored
+        case (1, 0, 0, -1): self = .downMirrored
+        case (0, 1, 1, 0): self = .leftMirrored
+        case (0, -1, -1, 0): self = .rightMirrored
         default: self = .up
         }
     }

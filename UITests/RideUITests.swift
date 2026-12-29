@@ -29,7 +29,6 @@ class RideUITestCase: XCTestCase {
         return Set(paths.map { ($0 as NSString).lastPathComponent })
     }
 
-    /// Saves a screenshot when the SHOTS folder is set.
     func capture(_ name: String) throws {
         guard let folder = ProcessInfo.processInfo.environment["SHOTS"] else { return }
         let url = URL(filePath: folder).appending(path: "\(name).png")
@@ -107,6 +106,58 @@ final class RideUITests: RideUITestCase {
         XCTAssertTrue(app.staticTexts["分析結果"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.descendants(matching: .any)["card"].firstMatch.label, card)
         XCTAssertEqual(app.buttons["range"].firstMatch.label, range)
+
+        app.buttons["range"].firstMatch.tap()
+        app.buttons["更多"].tap()
+        app.buttons["刪除"].tap()
+        app.alerts.buttons["刪除"].tap()
+        XCTAssertTrue(app.staticTexts["選一段滑行影片，看看哪裡可以更好"].waitForExistence(timeout: 5))
+        XCTAssertEqual(try files(in: "Rides"), [])
+    }
+
+    func testLeavingDuringTheAnalysisStartsItAgainOnReturn() throws {
+        app.launch()
+        openSetup()
+        startAnalysis()
+        XCTAssertTrue(app.staticTexts["正在看你的動作"].waitForExistence(timeout: 5))
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5) || app.state == .runningBackgroundSuspended)
+        XCTAssertEqual(try files(in: "Rides"), [], "the analysis finished before the app was in the background")
+        app.activate()
+        XCTAssertTrue(app.staticTexts["分析結果"].waitForExistence(timeout: 30))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: root.appending(path: "Rides").path).count, 1)
+        XCTAssertEqual(try files(in: "Drafts"), [])
+    }
+
+    func testARangeCanBeReplayedAfterItEnds() throws {
+        app.launch()
+        analyseToResult()
+        for _ in 0..<2 {
+            app.buttons["range"].firstMatch.tap()
+            sleep(1)
+            XCTAssertTrue(app.buttons["暫停"].exists, "the range stopped as soon as it started")
+            XCTAssertTrue(app.buttons["播放"].waitForExistence(timeout: 15))
+        }
+    }
+
+    func testTheChosenRiderStaysChosenAfterTrimming() throws {
+        app.launchEnvironment["RIDE_BYSTANDER"] = "1"
+        app.launch()
+        openSetup()
+        let second = app.buttons["滑行者 2"]
+        XCTAssertTrue(second.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["滑行者 1"].isSelected, "the largest person is selected first")
+        second.tap()
+        XCTAssertTrue(second.isSelected)
+        let end = app.descendants(matching: .any)["結束時間"].firstMatch
+        end.press(forDuration: 0.2, thenDragTo: app.descendants(matching: .any)["開始時間"].firstMatch)
+        let start = app.descendants(matching: .any)["開始時間"].firstMatch
+        start.press(forDuration: 0.2, thenDragTo: end)
+        XCTAssertNotEqual(start.value as? String, "0:00")
+        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: app.buttons["開始分析"])
+        waitForExpectations(timeout: 10)
+        XCTAssertTrue(second.isSelected)
+        try capture("setup-two-people")
     }
 
     func testMarkerCaptionCardAndTimelineAgree() throws {
@@ -290,7 +341,6 @@ final class AccessibilityUITests: RideUITestCase {
             || (issue.auditType == .contrast && fading.contains(label))
     }
 
-    /// Apple's own audit: labels, contrast, touch size, clipped text and text scaling.
     private func audit() throws {
         var issues: [String] = []
         try app.performAccessibilityAudit { issue in

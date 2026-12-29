@@ -1,12 +1,9 @@
 import Foundation
 import RideAnalysis
 
-/// What the app says about each moment.
 struct Advice {
-    /// One short action, shown on the video.
     let title: String
     let reason: String
-    /// Different ways to practise the same thing.
     let drills: [String]
 
     static func text(for moment: Moment) -> Advice { all[moment.adviceID] ?? fallback }
@@ -99,7 +96,6 @@ extension Problem {
 }
 
 extension Rule {
-    /// A short name for lists and VoiceOver.
     var label: String {
         switch self {
         case .legsTooStraight: String(localized: "腿太直")

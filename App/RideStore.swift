@@ -59,7 +59,6 @@ final class RideStore {
 
     func files(for ride: Ride) -> Files { Files(folder: ridesFolder.appending(path: ride.id.uuidString)) }
 
-    /// A folder for a ride that is not saved yet. Leftover drafts are removed at launch.
     func makeDraft() throws -> Files {
         let draft = Files(folder: draftsFolder.appending(path: UUID().uuidString))
         try FileManager.default.createDirectory(at: draft.folder, withIntermediateDirectories: true)
@@ -77,6 +76,11 @@ final class RideStore {
         let picture = try await clip.image(at: moment?.peak ?? clip.duration / 2, maxPixels: 480)
         try UIImage(cgImage: picture).jpegData(compressionQuality: 0.8)?.write(to: draft.thumbnail)
 
+        try Task.checkCancellation()
+        for file in try FileManager.default.contentsOfDirectory(at: draft.folder, includingPropertiesForKeys: nil)
+        where ![draft.clip, draft.poses, draft.thumbnail].map(\.lastPathComponent).contains(file.lastPathComponent) {
+            try FileManager.default.removeItem(at: file)
+        }
         let ride = Ride(id: UUID(), sport: sport, result: result)
         try FileManager.default.moveItem(at: draft.folder, to: files(for: ride).folder)
         container.mainContext.insert(ride)
@@ -87,7 +91,11 @@ final class RideStore {
     func delete(_ ride: Ride) {
         let folder = files(for: ride).folder
         container.mainContext.delete(ride)
-        try? container.mainContext.save()
+        do {
+            try container.mainContext.save()
+        } catch {
+            return container.mainContext.rollback()
+        }
         try? FileManager.default.removeItem(at: folder)
     }
 

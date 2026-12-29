@@ -61,7 +61,6 @@ public struct Box: Codable, Hashable, Sendable {
     }
 }
 
-/// One person found in one video frame.
 public struct DetectedPose: Hashable, Sendable {
     public let joints: Joints
     public let box: Box

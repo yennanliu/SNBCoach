@@ -68,7 +68,7 @@ struct SetupView: View {
             ForEach(Array(setup.people.enumerated()), id: \.offset) { index, person in
                 let isChosen = person == setup.rider
                 let margin = person.box.length * 0.14
-                Button { setup.rider = person } label: {
+                Button { setup.choose(person) } label: {
                     RoundedRectangle(cornerRadius: 10)
                         .strokeBorder(isChosen ? Color.skeleton : .white.opacity(0.7), lineWidth: isChosen ? 4 : 2)
                         .contentShape(Rectangle())
@@ -87,7 +87,6 @@ struct SetupView: View {
     }
 }
 
-/// Chooses the part of the video to analyse.
 private struct TrimBar: View {
     let setup: RideSetup
     @State private var dragOrigin: ClosedRange<TimeInterval>?

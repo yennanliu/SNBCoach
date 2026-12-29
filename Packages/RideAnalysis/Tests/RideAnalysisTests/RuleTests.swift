@@ -12,8 +12,6 @@ final class RuleTests: XCTestCase {
         return Set((result.findings + result.strengths).map(\.rule))
     }
 
-    // MARK: Straight legs
-
     func testStraightLegsFromTheSideAreFoundWhereTheyHappen() throws {
         let result = try analyze(.straightLegsRide)
         let finding = try XCTUnwrap(result.findings.first)
@@ -46,8 +44,6 @@ final class RuleTests: XCTestCase {
         XCTAssertFalse(try rules(SyntheticRide { _ in Posture(knee: 105, turn: 0) }).contains(.legsTooStraight))
     }
 
-    // MARK: Bent at the waist
-
     func testFoldingAtTheWaistOverStraightLegsIsFound() throws {
         let ride = SyntheticRide { time in
             (4...6).contains(time) ? Posture(knee: 165, torso: 80) : Posture(knee: 120, torso: 20)
@@ -65,8 +61,6 @@ final class RuleTests: XCTestCase {
     func testWaistRuleStaysQuietFromTheFrontWhereItCannotBeSeen() throws {
         XCTAssertFalse(try rules(SyntheticRide { _ in Posture(knee: 165, torso: 80, turn: 0) }).contains(.bentAtWaist))
     }
-
-    // MARK: Static legs
 
     func testLegsThatNeverMoveThroughTurnsAreFound() throws {
         let found = try rules(SyntheticRide { Posture(knee: 135, lean: SyntheticRide.swing($0)) })
@@ -91,8 +85,6 @@ final class RuleTests: XCTestCase {
     func testStillLegsWithoutTurnsAreNotJudged() throws {
         XCTAssertFalse(try rules(SyntheticRide { _ in Posture(knee: 135) }).contains(.staticLegs))
     }
-
-    // MARK: Turn balance
 
     func testOneSidedLeanIsFoundOnTheWeakerSide() throws {
         let ride = SyntheticRide { time in
@@ -124,8 +116,6 @@ final class RuleTests: XCTestCase {
         XCTAssertTrue(try rules(ride).isDisjoint(with: [.evenTurns, .unevenTurns]))
     }
 
-    // MARK: Strengths
-
     func testBendingAndExtendingIsAStrength() throws {
         XCTAssertTrue(try analyze(.goodRide).strengths.contains { $0.rule == .goodLegFlex })
     }
@@ -135,8 +125,6 @@ final class RuleTests: XCTestCase {
         XCTAssertTrue(result.findings.contains { $0.rule == .legsTooStraight })
         XCTAssertFalse(result.strengths.contains { $0.rule == .goodLegFlex })
     }
-
-    // MARK: Results as a whole
 
     func testAGoodRideHasNoFindings() throws {
         XCTAssertEqual(try analyze(.goodRide).findings, [])
