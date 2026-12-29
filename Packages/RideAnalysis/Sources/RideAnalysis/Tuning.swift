@@ -17,9 +17,10 @@ public enum Tuning {
     static let minFollowedFraction = 0.8
     static let usableSecondsSlack: TimeInterval = 0.1
 
-    // Which side of the body faces the camera, from shoulder width divided by torso length
-    static let sideOnBelow = 0.4
-    static let squareOnAbove = 0.5
+    // Which side of the body faces the camera, from shoulder width divided by torso length.
+    // Jackets hide the shoulders, so real footage gives lower values than the skeleton would.
+    static let sideOnBelow = 0.35
+    static let squareOnAbove = 0.42
 
     // Turns
     static let turnMinLean = 8.0

@@ -5,3 +5,8 @@ ts	phase	decision	why	evidence	result
 2026-12-29T11:32:09Z	analysis	Broke the code on purpose in 24 ways	Every test passed first time, so the tests themselves needed checking	scripts/check-tests-catch-bugs.sh	24 of 24 caught
 2026-12-29T11:32:09Z	vision	Ran Apple Vision on an openly licensed Hakuba clip	Vision on snow was the biggest unknown	Wikimedia Commons: Snowboarding-hakubagoryu-april2018.webm, CC BY-SA 4.0, not committed	rider found in 48 of 48 sampled frames; one clip, not an accuracy result
 2026-12-29T11:32:09Z	process	Push each verified batch to main	New instruction during the run, replaces feature branch only	user message	final report still goes through a PR
+2026-12-29T11:40:07Z	video	Built the shared video layer and ride-tool, and ran it on real footage	The app must use the same pipeline that was checked	ride-tool analyze hakuba, 12 s range	legsTooStraight at 0.0 to 7.2 s, matches what the frames show by eye
+2026-12-29T11:40:08Z	video	staticLegs now ignores turns cut off by the clip	Real clip gave a false finding on the last 0.8 s	RuleTests.testTurnsCutOffByTheClipAreNotCalledStatic failed before the fix	false finding gone
+2026-12-29T11:40:08Z	video	Lowered the shoulder width cutoffs to 0.35 and 0.42	Jackets hide shoulders. A rider with their back to the camera measured 0.37 to 0.69	Tuning.swift, one real clip	needs the 30 clip study
+2026-12-29T11:40:08Z	video	First explanation for a hanging test was only half tested	An old test process held the build lock, so the fix had not run	RideFixtures/FrameWriter.swift	sound is written first, 42 tests pass
+2026-12-29T11:40:08Z	video	Checked a sideways file with a rotation flag	iPhones store portrait video that way	ride-tool on rot.mov	same finding and times within 0.03 s

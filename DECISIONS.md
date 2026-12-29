@@ -11,6 +11,8 @@ Choices made while building v1 of [issue #2](https://github.com/yennanliu/SNBCoa
 | Straight legs must last 1 second. The issue sets 0.3 seconds as the minimum for any finding. | Riders extend for a moment between turns. That is good technique, not a fault. |
 | From the front or back, straight legs also need a leg-to-torso ratio of at least 1.5. | A rider who stays low for the whole clip is always "near their tallest". Without this check they would be told to bend more. |
 | Each rule appears once, at its strongest moment. Repeats raise its rank. | Three markers for the same advice would hide the other advice. |
+| Straight legs from the front stay enabled, with lower confidence. | On one real clip, the leg-to-torso ratio of visibly straight legs was 1.29 to 1.57, so the 1.5 cutoff misses many cases. It gave no false finding. The 30-clip study decides whether to keep it. |
+| `staticLegs` only looks at turns that are complete in the clip. | On a real clip, the last 0.8 seconds of a cut-off turn gave a false finding. |
 | Joints are smoothed with neighbours on both sides instead of a live filter. | The clip is already recorded, so there is no reason to accept delay in the skeleton. |
 | When two people are equally likely to be the rider, the app leaves a gap. | A gap is better than advice about a stranger. |
 | Ski rules are not written. `Sport.ski` exists and enables no rules. | Snowboard comes first. |

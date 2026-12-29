@@ -93,7 +93,7 @@ struct RideMeasurements {
     }
 
     private func staticLegs() -> [Occurrence] {
-        let still = turns.compactMap { turn -> Occurrence? in
+        let still = turns.filter(\.isWhole).compactMap { turn -> Occurrence? in
             guard let bend = kneeBend(in: turn), bend.range < Tuning.staticKneeRange else { return nil }
             return occurrence(turn, severity: 1 - bend.range / Tuning.staticKneeRange, confidence: bend.confidence)
         }

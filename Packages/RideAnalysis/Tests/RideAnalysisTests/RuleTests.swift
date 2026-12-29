@@ -78,6 +78,16 @@ final class RuleTests: XCTestCase {
         XCTAssertFalse(try rules(.goodRide).contains(.staticLegs))
     }
 
+    /// Seen on real footage: part of a turn at the end of a clip always looks still.
+    func testTurnsCutOffByTheClipAreNotCalledStatic() throws {
+        var ride = SyntheticRide { time in
+            let turning = time < 1 || time > 8
+            return Posture(knee: 135, lean: turning ? 15 * (time < 1 ? 1 : -1) : 0.5 * sin(time * 9))
+        }
+        ride.seconds = 9
+        XCTAssertFalse(try rules(ride).contains(.staticLegs))
+    }
+
     func testStillLegsWithoutTurnsAreNotJudged() throws {
         XCTAssertFalse(try rules(SyntheticRide { _ in Posture(knee: 135) }).contains(.staticLegs))
     }
