@@ -8,7 +8,7 @@ The specification is in [issue #2](https://github.com/yennanliu/SNBCoach/issues/
 
 ## Run the app
 
-You need a Mac with Xcode 26 or later, an iPhone simulator called "iPhone 17", and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+You need a Mac with Xcode (tested with 27.2), an iPhone simulator called "iPhone 17", and [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```sh
 git clone https://github.com/yennanliu/SNBCoach.git

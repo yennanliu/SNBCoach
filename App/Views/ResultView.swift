@@ -168,7 +168,7 @@ private struct Playback: View {
     }
 
     private func fade(_ moment: Moment, at time: TimeInterval) -> Double {
-        if reduceMotion { return 1 }
+        if reduceMotion || !player.isPlaying { return 1 }
         return min(max(min(time - moment.start, moment.end - time) / 0.2, 0), 1)
     }
 

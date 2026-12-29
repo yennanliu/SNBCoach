@@ -25,3 +25,9 @@ ts	phase	decision	why	evidence	result
 2026-12-29T12:51:49Z	review	Long videos are sampled by opening them at each time	Reading from start to end decoded every frame	3 minute 4K60 video, whole ride-tool run	60 s before, 18 s after
 2026-12-29T12:51:49Z	verify	Range ends are sensitive to small differences	A rotated copy of the real clip ends the same finding at 7.2 s instead of 5.2 s	ride-tool on h12.mp4 and rot.mov	reported, not tuned on one clip
 2026-12-29T12:51:49Z	app	Leaving during the analysis starts it again on return	iOS stops video work in the background	testLeavingDuringTheAnalysisStartsItAgainOnReturn	passes
+2026-12-29T12:54:51Z	audit	The rotated copy was not the reason for the 5.2 s and 7.2 s difference	Saved runs show the upright original also ends at 7.2 s, so the cause is the encoding	independent audit of saved outputs	report corrected
+2026-12-29T12:54:51Z	audit	A result could open with limbs that were barely red	The fade near the end of a range also applied when paused	ResultView.swift fade	full colour when paused
+2026-12-29T12:54:51Z	audit	Added a run with no findings to the report	The 0 to 12 s part of the real clip was chosen by hand	docs/verification.md	disclosed
+2026-12-29T12:54:51Z	audit	Times in this log are when rows were written, often several at once	Rows can share a time and are not exact decision times	git log has the commit times	noted
+2026-12-29T13:04:09Z	verify	First full test run from a clean clone failed 2 of 23 UI tests	The result showed 0:00 without a caption until the first picture loaded, and the audit caught a badge halfway through its fade	RidePlayer.swift, AccessibilityUITests	app fixed, audit exception limited to Home
+2026-12-29T12:54:51Z	frame	Work ends with the acceptance report as an open PR	Everything in DONE WHEN has a status there	docs/verification.md	open for review

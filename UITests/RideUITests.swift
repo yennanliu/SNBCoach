@@ -141,7 +141,7 @@ final class RideUITests: RideUITestCase {
     }
 
     func testTheChosenRiderStaysChosenAfterTrimming() throws {
-        app.launchEnvironment["RIDE_BYSTANDER"] = "1"
+        app.launchEnvironment["RIDE_BYSTANDER"] = "99"
         app.launch()
         openSetup()
         let second = app.buttons["滑行者 2"]
@@ -158,6 +158,20 @@ final class RideUITests: RideUITestCase {
         waitForExpectations(timeout: 10)
         XCTAssertTrue(second.isSelected)
         try capture("setup-two-people")
+    }
+
+    func testAsksAgainWhenTheChosenRiderIsGone() throws {
+        app.launchEnvironment["RIDE_BYSTANDER"] = "0.5"
+        app.launch()
+        openSetup()
+        XCTAssertTrue(app.buttons["滑行者 2"].waitForExistence(timeout: 10))
+        app.buttons["滑行者 2"].tap()
+        let start = app.descendants(matching: .any)["開始時間"].firstMatch
+        start.press(forDuration: 0.2, thenDragTo: app.descendants(matching: .any)["結束時間"].firstMatch)
+        XCTAssertTrue(app.staticTexts["請點選要分析的人"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["開始分析"].isEnabled)
+        app.buttons["滑行者 1"].tap()
+        XCTAssertTrue(app.buttons["開始分析"].isEnabled)
     }
 
     func testMarkerCaptionCardAndTimelineAgree() throws {
@@ -331,20 +345,18 @@ final class AppearanceUITests: RideUITestCase {
 final class AccessibilityUITests: RideUITestCase {
     /// Text and controls next to the picture stop growing at a set size, so they do not cover the rider.
     /// The same words are in the card, which grows fully. The top bar buttons belong to iOS.
-    private static func isAccepted(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+    private static func isAccepted(_ issue: XCUIAccessibilityAuditIssue, fading: [String]) -> Bool {
         let label = issue.element?.label ?? ""
         if ["取消", "完成", "更多"].contains(label) { return true }
         let limited = ["示意圖", "再蹲低一點", "再蹲低一點，彎曲膝蓋和髖部", "0:04", "0:05", "1", "骨架", "1×"]
-        // The drawing on Home fades its caption in and out, which the contrast check can catch halfway.
-        let fading = ["再蹲低一點", "0:04"]
         return (issue.auditType == .dynamicType && limited.contains(label))
             || (issue.auditType == .contrast && fading.contains(label))
     }
 
-    private func audit() throws {
+    private func audit(fading: [String] = []) throws {
         var issues: [String] = []
         try app.performAccessibilityAudit { issue in
-            guard !Self.isAccepted(issue) else { return true }
+            guard !Self.isAccepted(issue, fading: fading) else { return true }
             issues.append("\(issue.compactDescription) | \(issue.element?.label ?? "?") | \(issue.element?.frame ?? .zero)")
             return true
         }
@@ -354,7 +366,8 @@ final class AccessibilityUITests: RideUITestCase {
     func testHome() throws {
         app.launch()
         _ = app.buttons["分析一段滑行"].waitForExistence(timeout: 5)
-        try audit()
+        // The drawing fades its caption in and out, which the contrast check can catch halfway.
+        try audit(fading: ["1", "0:04", "再蹲低一點"])
     }
 
     func testSetup() throws {

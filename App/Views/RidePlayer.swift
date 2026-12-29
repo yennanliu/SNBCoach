@@ -45,7 +45,8 @@ final class RidePlayer {
     private func tick() {
         let now = player.currentTime().seconds
         var shown = CMTime.invalid
-        if output.hasNewPixelBuffer(forItemTime: player.currentTime()),
+        // The first picture must be the one the screen opens on, not the start of the clip.
+        if hasPicture || pendingSeeks == 0, output.hasNewPixelBuffer(forItemTime: player.currentTime()),
            output.copyPixelBuffer(forItemTime: player.currentTime(), itemTimeForDisplay: &shown) != nil {
             hasPicture = true
             if shown.isNumeric { time = shown.seconds }
@@ -84,6 +85,7 @@ final class RidePlayer {
 
     private func seek(to time: TimeInterval) {
         pendingSeeks += 1
+        if !hasPicture { self.time = time }
         let target = CMTime(seconds: time, preferredTimescale: 60_000)
         player.seek(to: target, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
             Task { @MainActor in self?.pendingSeeks -= 1 }

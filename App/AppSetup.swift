@@ -50,7 +50,8 @@ private struct RecordedPoseEstimator: PoseEstimator {
         Thread.sleep(forTimeInterval: 0.01)
         let joints = track.joints(at: frame.time)
         var people = [joints]
-        if ProcessInfo.processInfo.environment["RIDE_BYSTANDER"] != nil {
+        // The time at which a second person leaves.
+        if let leaves = ProcessInfo.processInfo.environment["RIDE_BYSTANDER"].flatMap(Double.init), frame.time < leaves {
             people.append(joints.mapValues { joint in
                 JointPoint(position: Point(x: joint.position.x * 0.8 - 250, y: joint.position.y * 0.8 + 100), confidence: joint.confidence)
             })

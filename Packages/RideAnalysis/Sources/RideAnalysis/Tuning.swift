@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every threshold in one place. All values are starting guesses until the Phase 0 clip study
+/// The main thresholds. All values are starting guesses until the Phase 0 clip study
 /// and an instructor have checked them.
 public enum Tuning {
     public static let version = "1"
