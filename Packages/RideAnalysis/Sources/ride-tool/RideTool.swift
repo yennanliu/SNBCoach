@@ -12,7 +12,7 @@ struct RideTool {
 
     analyze    Runs Apple Vision and the ride analysis. Writes clip.mov, result.json and annotated.mov.
                --rider is a point on the rider in pixels, on the first frame with people in it.
-    synthetic  Writes a drawn rider and its exact joints, for the UI tests.
+    synthetic  Writes videos of a drawn rider and its exact joints, for the UI tests.
     """
 
     static func main() async {
@@ -48,10 +48,7 @@ struct RideTool {
         print("video   \(Int(source.size.width))x\(Int(source.size.height)), \(format(source.duration)) s")
         print("range   \(format(range.lowerBound)) to \(format(range.upperBound)) s")
 
-        let clipURL = folder.appending(path: "clip.mov")
-        try await source.export(range, to: clipURL)
-        let clip = try await VideoFile(url: clipURL)
-        guard let found = try await reader.firstPeople(in: clip, range: 0...clip.duration) else {
+        guard let found = try await reader.firstPeople(in: source, range: range) else {
             print("REFUSED \(Refusal.riderLost.rawValue): nobody found")
             return
         }
@@ -64,10 +61,14 @@ struct RideTool {
             rider = chosen.box
         }
         print("rider   \(Int(rider.length)) px long, \(found.people.count) people at \(format(found.time)) s")
+        let (clip, mark) = try await reader.prepare(
+            source, range: range, rider: RiderMark(box: rider, time: found.time),
+            output: folder.appending(path: "clip.mov")
+        )
 
         let began = Date()
         do {
-            let result = try await reader.analyze(clip, rider: RiderMark(box: rider, time: found.time), sport: .snowboard)
+            let result = try await reader.analyze(clip, rider: mark, sport: .snowboard)
             let seconds = Date().timeIntervalSince(began)
             print("frames  \(result.track.frames.count) in \(format(seconds)) s")
             print("follow  \(result.track.frames.filter { !$0.joints.isEmpty }.count) of \(result.track.frames.count) frames")
@@ -83,10 +84,50 @@ struct RideTool {
         }
     }
 
+    /// Sorted keys, so the same input always gives the same file.
+    private static let encoder: JSONEncoder = {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return encoder
+    }()
+
     static func synthetic(folder: URL) async throws {
         let ride = SyntheticRide.straightLegsRide
-        try JSONEncoder().encode(ride.track).write(to: folder.appending(path: "synthetic-ride.json"))
+        try encoder.encode(ride.track).write(to: folder.appending(path: "synthetic-ride.json"))
         try await ride.write(to: folder.appending(path: "synthetic-ride.mov"))
+        var short = ride
+        short.seconds = 3
+        try await short.write(to: folder.appending(path: "short-ride.mov"))
+        try await movingBar(folder: folder)
+    }
+
+    /// A still pose and a magenta bar that move sideways together at 110 pixels per second. They never turn
+    /// back, because smoothing rounds off sudden turns. Any distance that
+    /// opens up between the skeleton and the bar on screen is a delay.
+    static func movingBar(folder: URL) async throws {
+        let ride = SyntheticRide.straightLegsRide
+        let pose = ride.joints(at: 3)
+        func shift(at time: TimeInterval) -> Double { time * 110 - 450 }
+        var track = ride.track
+        for index in track.frames.indices {
+            let shift = shift(at: track.frames[index].time)
+            track.frames[index].joints = pose.mapValues { joint in
+                JointPoint(position: Point(x: joint.position.x + shift, y: joint.position.y), confidence: joint.confidence)
+            }
+        }
+        try encoder.encode(track).write(to: folder.appending(path: "moving-bar.json"))
+        let size = CGSize(width: ride.width, height: ride.height)
+        let writer = try FrameWriter(url: folder.appending(path: "moving-bar.mov"), size: size)
+        for index in 0..<Int(ride.seconds * 30) {
+            let time = Double(index) / 30
+            try writer.write(at: time) { context in
+                context.setFillColor(CGColor(gray: 0.3, alpha: 1))
+                context.fill(CGRect(origin: .zero, size: size))
+                context.setFillColor(CGColor(red: 1, green: 0, blue: 1, alpha: 1))
+                context.fill(CGRect(x: 760 + shift(at: time), y: size.height - 480, width: 16, height: 150))
+            }
+        }
+        try await writer.finish()
     }
 
     static func describe(_ moment: Moment) -> String {

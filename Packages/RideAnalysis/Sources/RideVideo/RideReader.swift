@@ -30,6 +30,20 @@ public struct RideReader: Sendable {
         return try RideAnalyzer.analyze(track, sport: sport)
     }
 
+    /// Exports the chosen part and moves the mark to match, because the export can change the picture size.
+    public func prepare(
+        _ video: VideoFile, range: ClosedRange<TimeInterval>, rider: RiderMark, output: URL
+    ) async throws -> (clip: VideoFile, rider: RiderMark) {
+        try await video.export(range, to: output)
+        let clip = try await VideoFile(url: output)
+        let scale = clip.size.width / video.size.width
+        let box = Box(
+            minX: rider.box.minX * scale, minY: rider.box.minY * scale,
+            maxX: rider.box.maxX * scale, maxY: rider.box.maxY * scale
+        )
+        return (clip, RiderMark(box: box, time: rider.time - range.lowerBound))
+    }
+
     /// Looks for people from the start of the range, and moves forward until someone is found.
     public func firstPeople(
         in video: VideoFile, range: ClosedRange<TimeInterval>

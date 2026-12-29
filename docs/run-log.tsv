@@ -10,3 +10,12 @@ ts	phase	decision	why	evidence	result
 2026-12-29T11:40:08Z	video	Lowered the shoulder width cutoffs to 0.35 and 0.42	Jackets hide shoulders. A rider with their back to the camera measured 0.37 to 0.69	Tuning.swift, one real clip	needs the 30 clip study
 2026-12-29T11:40:08Z	video	First explanation for a hanging test was only half tested	An old test process held the build lock, so the fix had not run	RideFixtures/FrameWriter.swift	sound is written first, 42 tests pass
 2026-12-29T11:40:08Z	video	Checked a sideways file with a rotation flag	iPhones store portrait video that way	ride-tool on rot.mov	same finding and times within 0.03 s
+2026-12-29T12:30:20Z	app	Built the app: pick, setup, analyse, result, all rules, refusals, list, deletion	Steps 3 and 4 share the same screens, so they were built together after one rule worked	App, UITests	UI tests pass
+2026-12-29T12:30:20Z	app	Three simulators at once overloaded the Mac	Load average reached about 390 and tests timed out	scripts/test.sh	one simulator
+2026-12-29T12:30:20Z	app	First dark screenshots were light	The simulator ignored the appearance setting, so the screenshots proved nothing	AppearanceUITests checks brightness	dark screens checked
+2026-12-29T12:30:20Z	vision	Apple Vision fails in the simulator	A direct call returns com.apple.Vision Code=9 on both compute settings	RealVideoUITests.testAFailedSearchIsNotReportedAsAnEmptySlope	recorded joints for UI tests, real Vision on the Mac
+2026-12-29T12:30:20Z	app	A Vision error was shown as nobody found	The setup code dropped the error	RideSetup.swift searchFailed	own message, tested
+2026-12-29T12:30:20Z	app	Skeleton appeared on black before the first picture	Seen with the real clip only	RidePlayer.hasPicture	skeleton waits for the picture
+2026-12-29T12:30:20Z	app	Skeleton was 56 ms from the picture once, limit 50 ms	It followed the player's clock, not the picture on screen	SyncUITests, before and after	now 0 or one video frame, 40 ms at most in 96 samples
+2026-12-29T12:30:20Z	app	The first sync clip had errors of its own	Smoothing rounded the corners where the bar turned back	same delay at the same sample in every run	clip now moves one way
+2026-12-29T12:30:20Z	app	Checked the real photo picker	The other UI tests skip it	PickerUITests	home, video, start

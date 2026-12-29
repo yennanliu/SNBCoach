@@ -72,6 +72,26 @@ final class VideoTests: XCTestCase {
         XCTAssertFalse(try Data(contentsOf: output).contains(Data("+36.69".utf8)))
     }
 
+    func testTheRiderMarkStillFitsAfterExportShrinksA4KVideo() async throws {
+        var ride = SyntheticRide.straightLegsRide
+        ride.width = 3840
+        ride.height = 2160
+        ride.pixelsPerMetre = 600
+        ride.centerX = 2600
+        ride.seconds = 6
+        let url = folder.appending(path: "4k.mov")
+        try await ride.write(to: url)
+        let video = try await VideoFile(url: url)
+        let mark = RiderMark(box: DetectedPose(joints: ride.joints(at: 0.5))!.box, time: 0.5)
+        let ready = try await RideReader().prepare(
+            video, range: 0.5...6, rider: mark, output: folder.appending(path: "clip.mov")
+        )
+        XCTAssertEqual(ready.clip.size, CGSize(width: 1920, height: 1080))
+        XCTAssertEqual(ready.rider.time, 0)
+        XCTAssertEqual(ready.rider.box.center.x, mark.box.center.x / 2, accuracy: 0.01)
+        XCTAssertEqual(ready.rider.box.height, mark.box.height / 2, accuracy: 0.01)
+    }
+
     func testAShortVideoIsUsedInFull() async throws {
         let video = try await makeVideo(seconds: 6)
         let range = try await RideReader(estimator: KnownPoses { _ in [] }).suggestedRange(in: video)
