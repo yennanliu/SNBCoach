@@ -48,14 +48,26 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  SNBCoachTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AppTests]
+    dependencies:
+      - target: SNBCoach
+      - package: RideAnalysis
+        products: [RideFixtures]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   SNBCoach:
     build:
       targets:
         SNBCoach: all
+        SNBCoachTests: [test]
         SNBCoachUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
-      targets: [SNBCoachUITests]
+      targets: [SNBCoachTests, SNBCoachUITests]
