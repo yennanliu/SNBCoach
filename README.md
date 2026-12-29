@@ -1,6 +1,6 @@
 # SNBCoach
 
-[繁體中文](README.zh-TW.md) · [Website](https://yennanliu.github.io/SNBCoach/en/)
+[繁體中文](README.zh-TW.md) · [Website](https://yennj12.js.org/SNBCoach/en/)
 
 [![CI](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml/badge.svg)](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml)
 

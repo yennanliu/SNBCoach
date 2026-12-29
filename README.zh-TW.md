@@ -1,6 +1,6 @@
 # SNBCoach 滑行分析
 
-[English](README.md) · [網站](https://yennanliu.github.io/SNBCoach/)
+[English](README.md) · [網站](https://yennj12.js.org/SNBCoach/)
 
 [![CI](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml/badge.svg)](https://github.com/yennanliu/SNBCoach/actions/workflows/ci.yml)
 
