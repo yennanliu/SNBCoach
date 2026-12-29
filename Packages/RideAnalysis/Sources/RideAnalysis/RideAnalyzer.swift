@@ -33,7 +33,8 @@ public enum RideAnalyzer {
             .sorted { ($0.score, $1.rule.rawValue) > ($1.score, $0.rule.rawValue) }
         let findings = ranked.filter { !$0.rule.isStrength }.prefix(3)
         let shown = Set(ranked.filter { !$0.rule.isStrength }.map(\.rule))
-        let strengths = ranked
+        let strengths =
+            ranked
             .filter { $0.rule.isStrength && $0.rule.contradictedBy.isDisjoint(with: shown) }
             .prefix(2)
         return RideResult(

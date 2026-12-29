@@ -24,7 +24,7 @@ final class SyncUITests: RideUITestCase {
         for name in ["1×", "0.5×"] {
             if name == "0.5×" { app.buttons["播放速度"].tap() }
             app.buttons["播放"].tap()
-            var delays: [Double] = [] // Below zero when the skeleton is ahead of the picture.
+            var delays: [Double] = []  // Below zero when the skeleton is ahead of the picture.
             for _ in 0..<12 {
                 if let now = distance(in: video) { delays.append((now - still) / speed) }
                 usleep(120_000)

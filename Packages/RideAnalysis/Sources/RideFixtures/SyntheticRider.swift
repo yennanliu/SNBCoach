@@ -37,10 +37,12 @@ public struct SyntheticRide: Sendable {
 
     public var track: PoseTrack {
         let count = Int((seconds * framesPerSecond).rounded())
-        return PoseTrack(width: width, height: height, frames: (0..<count).map { index in
-            let time = Double(index) / framesPerSecond
-            return PoseFrame(time: time, joints: joints(at: time))
-        })
+        return PoseTrack(
+            width: width, height: height,
+            frames: (0..<count).map { index in
+                let time = Double(index) / framesPerSecond
+                return PoseFrame(time: time, joints: joints(at: time))
+            })
     }
 
     public func joints(at time: TimeInterval) -> Joints {

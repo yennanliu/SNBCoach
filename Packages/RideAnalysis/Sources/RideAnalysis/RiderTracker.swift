@@ -17,11 +17,13 @@ public struct RiderTracker {
             x: box.center.x + velocity.x * min(elapsed, 0.3),
             y: box.center.y + velocity.y * min(elapsed, 0.3)
         )
-        let ranked = people
+        let ranked =
+            people
             .map { (person: $0, cost: cost(of: $0.box, expected: expected)) }
             .sorted { $0.cost < $1.cost }
         // Allows more movement after a short gap. After a long one, someone nearby may be a different person.
-        let limit = elapsed > Tuning.maxSearchGap
+        let limit =
+            elapsed > Tuning.maxSearchGap
             ? Tuning.followDistance : min(Tuning.followDistance + elapsed, Tuning.maxFollowDistance)
         guard let best = ranked.first, best.cost <= limit else { return nil }
         let rival = ranked.dropFirst().first { $0.person.box.overlap(with: best.person.box) < 0.5 }

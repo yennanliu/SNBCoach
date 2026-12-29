@@ -52,9 +52,11 @@ private struct RecordedPoseEstimator: PoseEstimator {
         var people = [joints]
         // The time at which a second person leaves.
         if let leaves = ProcessInfo.processInfo.environment["RIDE_BYSTANDER"].flatMap(Double.init), frame.time < leaves {
-            people.append(joints.mapValues { joint in
-                JointPoint(position: Point(x: joint.position.x * 0.8 - 250, y: joint.position.y * 0.8 + 100), confidence: joint.confidence)
-            })
+            people.append(
+                joints.mapValues { joint in
+                    JointPoint(
+                        position: Point(x: joint.position.x * 0.8 - 250, y: joint.position.y * 0.8 + 100), confidence: joint.confidence)
+                })
         }
         return people.compactMap { DetectedPose(joints: $0) }
     }

@@ -39,9 +39,10 @@ struct Timeline: View {
                         .allowsHitTesting(false)
                 }
                 .contentShape(Rectangle())
-                .gesture(DragGesture(minimumDistance: 4).onChanged { value in
-                    scrub(min(max(value.location.x / perSecond, 0), duration))
-                })
+                .gesture(
+                    DragGesture(minimumDistance: 4).onChanged { value in
+                        scrub(min(max(value.location.x / perSecond, 0), duration))
+                    })
             }
             .frame(height: rowHeight * Double(rows.count))
             HStack {
@@ -67,7 +68,9 @@ struct Timeline: View {
         ZStack(alignment: .leading) {
             Capsule().fill(Color(.tertiarySystemFill)).frame(height: 8)
             ForEach(moments, id: \.self) { moment in
-                Button { select(moment) } label: {
+                Button {
+                    select(moment)
+                } label: {
                     Capsule()
                         .fill(moment.color)
                         .frame(height: moment == selected ? 14 : 8)

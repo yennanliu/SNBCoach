@@ -29,8 +29,10 @@ enum VideoPainter {
         context.setLineWidth(width)
         for bone in Skeleton.bones {
             guard let from = joints[bone.from]?.position, let to = joints[bone.to]?.position else { continue }
-            context.setStrokeColor(red.contains(bone.limb) ? CGColor(red: 0.9, green: 0.1, blue: 0.2, alpha: 1)
-                : CGColor(red: 1, green: 0.8, blue: 0, alpha: 1))
+            context.setStrokeColor(
+                red.contains(bone.limb)
+                    ? CGColor(red: 0.9, green: 0.1, blue: 0.2, alpha: 1)
+                    : CGColor(red: 1, green: 0.8, blue: 0, alpha: 1))
             context.strokeLineSegments(between: [CGPoint(x: from.x, y: height - from.y), CGPoint(x: to.x, y: height - to.y)])
         }
     }

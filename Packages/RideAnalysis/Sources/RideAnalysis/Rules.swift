@@ -77,7 +77,8 @@ struct RideMeasurements {
         let usual = Tuning.straightLegToTorso
         return stretches(lasting: Tuning.straightLegSeconds, confidenceFactor: Tuning.squareOnConfidence) { sample in
             guard sample.isSquareOn, let ratio = sample.legToTorso, usual.contains(ratio),
-                  ratio >= tallest * Tuning.nearTallest else { return nil }
+                ratio >= tallest * Tuning.nearTallest
+            else { return nil }
             return (ratio - usual.lowerBound) / (Tuning.fullyStraightLegToTorso - usual.lowerBound)
         }
     }
@@ -85,7 +86,8 @@ struct RideMeasurements {
     private func bentAtWaist() -> [Occurrence] {
         stretches(lasting: Tuning.bentAtWaistSeconds) { sample in
             guard sample.view == .side, let hip = sample.hip, let knee = sample.knee,
-                  hip < Tuning.bentHip, knee > Tuning.waistKnee else { return nil }
+                hip < Tuning.bentHip, knee > Tuning.waistKnee
+            else { return nil }
             return (Tuning.bentHip - hip) / 45
         }
     }
@@ -101,7 +103,8 @@ struct RideMeasurements {
     private func goodLegFlex() -> [Occurrence] {
         turns.compactMap { turn in
             guard let bend = kneeBend(in: turn), bend.range >= Tuning.goodKneeRange,
-                  bend.lowest <= Tuning.goodKneeBend else { return nil }
+                bend.lowest <= Tuning.goodKneeBend
+            else { return nil }
             return occurrence(turn, severity: bend.range / 60, confidence: bend.confidence)
         }
     }
@@ -116,7 +119,8 @@ struct RideMeasurements {
 
     private func evenTurns() -> [Occurrence] {
         guard let sides = compareSides(), sides.leanShare <= Tuning.evenLeanShare,
-              sides.durationRatio <= Tuning.evenDurationRatio else { return [] }
+            sides.durationRatio <= Tuning.evenDurationRatio
+        else { return [] }
         return [occurrence(sides.weakest, severity: 1 - sides.leanShare, confidence: confidence(in: sides.weakest))]
     }
 
@@ -129,7 +133,7 @@ struct RideMeasurements {
         let left = turns.filter { $0.direction == .left }
         let right = turns.filter { $0.direction == .right }
         guard left.count >= 2, right.count >= 2,
-              let leftLean = left.map(\.peakLean).median, let rightLean = right.map(\.peakLean).median
+            let leftLean = left.map(\.peakLean).median, let rightLean = right.map(\.peakLean).median
         else { return nil }
         let leftTime = left.filter(\.isWhole).map(\.duration).median
         let rightTime = right.filter(\.isWhole).map(\.duration).median
@@ -147,7 +151,8 @@ struct RideMeasurements {
         let inside = samples(in: turn)
         let knees = inside.filter { $0.view == .side }.compactMap(\.knee)
         guard Double(knees.count) >= 0.7 * Double(inside.count),
-              let high = knees.percentile(0.95), let low = knees.percentile(0.05) else { return nil }
+            let high = knees.percentile(0.95), let low = knees.percentile(0.05)
+        else { return nil }
         return (high - low, low, confidence(in: turn))
     }
 

@@ -18,7 +18,6 @@ public extension SyntheticRide {
         try await writer.finish()
     }
 
-
     private static func drawBody(_ joints: Joints, height: Double, in context: CGContext) {
         func point(_ joint: Joint) -> CGPoint { CGPoint(x: joints[joint]!.position.x, y: height - joints[joint]!.position.y) }
         context.setLineCap(.round)

@@ -102,7 +102,7 @@ final class RideStore {
     /// Cleans up if the app stopped between saving files and saving the ride, or while deleting.
     private func removeFoldersWithoutRide() {
         guard let rides = try? container.mainContext.fetch(FetchDescriptor<Ride>()),
-              let folders = try? FileManager.default.contentsOfDirectory(at: ridesFolder, includingPropertiesForKeys: nil)
+            let folders = try? FileManager.default.contentsOfDirectory(at: ridesFolder, includingPropertiesForKeys: nil)
         else { return }
         let known = Set(rides.map(\.id.uuidString))
         for folder in folders where !known.contains(folder.lastPathComponent) {

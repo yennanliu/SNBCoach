@@ -68,18 +68,21 @@ struct SampleView: View {
 
     private func drawSlope(_ context: GraphicsContext) {
         let whole = CGRect(origin: .zero, size: size)
-        context.fill(Path(whole), with: .linearGradient(
-            Gradient(colors: [Color(red: 0.23, green: 0.47, blue: 0.72), Color(red: 0.66, green: 0.82, blue: 0.93)]),
-            startPoint: .zero, endPoint: CGPoint(x: 0, y: 900)
-        ))
+        context.fill(
+            Path(whole),
+            with: .linearGradient(
+                Gradient(colors: [Color(red: 0.23, green: 0.47, blue: 0.72), Color(red: 0.66, green: 0.82, blue: 0.93)]),
+                startPoint: .zero, endPoint: CGPoint(x: 0, y: 900)
+            ))
         func shape(_ points: [(Double, Double)], _ color: Color) {
             var path = Path()
             path.addLines(points.map { CGPoint(x: $0.0, y: $0.1 * 1.6) })
             path.closeSubpath()
             context.fill(path, with: .color(color))
         }
-        shape([(0, 430), (210, 210), (330, 320), (520, 130), (760, 360), (900, 250), (1280, 470), (1280, 860), (0, 860)],
-              Color(red: 0.55, green: 0.68, blue: 0.8))
+        shape(
+            [(0, 430), (210, 210), (330, 320), (520, 130), (760, 360), (900, 250), (1280, 470), (1280, 860), (0, 860)],
+            Color(red: 0.55, green: 0.68, blue: 0.8))
         shape([(520, 130), (610, 217), (560, 235), (520, 205), (470, 240), (425, 225)], .white.opacity(0.9))
         shape([(210, 210), (262, 257), (215, 262), (165, 257)], .white.opacity(0.9))
         shape([(0, 480), (1280, 330), (1280, 860), (0, 860)], Color(red: 0.94, green: 0.96, blue: 0.98))

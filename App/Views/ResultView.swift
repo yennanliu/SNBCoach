@@ -122,7 +122,9 @@ private struct Playback: View {
         Timeline(moments: moments, duration: track.duration, time: player.time, selected: selected) { moment in
             selected = moment
             player.replay(moment.start...moment.end)
-        } scrub: { player.show($0) }
+        } scrub: {
+            player.show($0)
+        }
         .padding(.horizontal, 16)
     }
 
@@ -163,7 +165,9 @@ private struct Playback: View {
             .frame(maxWidth: .infinity)
             .background(.black)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(moment.map { Text("影片，\(clock(player.time))，\(Advice.text(for: $0).title)") } ?? Text("影片，\(clock(player.time))"))
+            .accessibilityLabel(
+                moment.map { Text("影片，\(clock(player.time))，\(Advice.text(for: $0).title)") } ?? Text("影片，\(clock(player.time))")
+            )
             .accessibilityIdentifier("video")
     }
 
@@ -188,7 +192,9 @@ private struct Playback: View {
             }
             .accessibilityLabel(player.isPlaying ? "暫停" : "播放")
             Spacer()
-            Button { player.isSlow.toggle() } label: {
+            Button {
+                player.isSlow.toggle()
+            } label: {
                 Text(verbatim: player.isSlow ? "0.5×" : "1×").monospacedDigit().frame(minWidth: 40)
             }
             .buttonStyle(.bordered)

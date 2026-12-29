@@ -173,6 +173,10 @@ extension Task where Failure == Error {
     /// Leaves the main actor, and still stops when the caller is cancelled.
     static func detachedWithCancellation(_ work: @escaping @Sendable () async throws -> Success) async throws -> Success {
         let task = Task.detached(operation: work)
-        return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+        return try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 }
