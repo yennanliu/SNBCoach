@@ -53,6 +53,6 @@ It writes `clip.mov`, `result.json` (joints and findings) and `annotated.mov`.
 | `Packages/RideAnalysis/Sources/RideVideo` | Reading video and running Apple Vision |
 | `Packages/RideAnalysis/Sources/ride-tool` | The Mac tool |
 | `UITests` | UI tests and the drawn videos they use |
-| `docs`, `DECISIONS.md` | Choices made, the work log and the advice text for review |
+| `docs`, `DECISIONS.md` | Choices made, the work log, the advice text for review and the [acceptance report](docs/verification.md) |
 
 After changing any text in the app, build it and run `scripts/update-strings.sh`.

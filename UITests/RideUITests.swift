@@ -13,6 +13,8 @@ class RideUITestCase: XCTestCase {
         app.launchEnvironment["RIDE_ROOT"] = root.path
         app.launchEnvironment["RIDE_VIDEO"] = fixture("synthetic-ride.mov").path
         app.launchEnvironment["RIDE_POSES"] = fixture("synthetic-ride.json").path
+        // Set TEST_RUNNER_DARK=1 to take every screenshot in dark mode.
+        app.launchEnvironment["RIDE_DARK"] = ProcessInfo.processInfo.environment["DARK"]
     }
 
     override func tearDownWithError() throws {
