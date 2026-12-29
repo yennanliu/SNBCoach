@@ -26,7 +26,7 @@ Checks against section 12 of [issue #2](https://github.com/yennanliu/SNBCoach/is
 | A 15 s clip finishes within 30 s on the oldest iPhone | NEEDS HUMAN | On the Mac, a 12 s clip takes about 5 s. That says nothing about an old iPhone. |
 | Skeleton within 1 analysed frame (50 ms) at 0.5× and 1× | VERIFIED in the simulator | `SyncUITests` measures pixels on screen. In 96 samples the skeleton was on the right picture or one video frame late, 40 ms at most. |
 | Same clip, range and rider give the same result | VERIFIED on the Mac | `RuleTests` for the analysis. With real Vision on the Mac, two runs gave identical files. |
-| Works in airplane mode | NOT VERIFIED | Not tried with the network off. The app has no networking code: `scripts/test.sh` searches the source, and the Release build contains no network calls. |
+| Works in airplane mode | NOT VERIFIED | Not tried with the network off. The app has no networking code: `scripts/lint.sh` searches the source, and the Release build contains no network calls. |
 | Deleting a ride removes all its files | VERIFIED | Three UI tests read the disk after deleting from the result, from the list and from a reopened ride during playback. |
 
 ## Other checks
